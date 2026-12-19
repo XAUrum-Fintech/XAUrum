@@ -95,9 +95,10 @@ DNS: the `xaurum.in` zone is in the same Cloudflare account. It holds the mail r
 
 Cutting `xaurum.in` over needs separate approval at the time. Until then Porkbun answers for the domain and GitHub Pages keeps serving the site. The steps:
 
-1. Change the nameservers at Porkbun to `decker.ns.cloudflare.com` and `lara.ns.cloudflare.com`. Cloudflare deletes a zone that stays pending (nameservers not switched) for about four weeks, so if the switch waits longer, check that the zone still exists first.
+1. Before changing nameservers, confirm in the Lark admin console (Email > Domains) whether Lark expects a DKIM record for `xaurum.in`; if it does, add that record to the Cloudflare zone first. Then change the nameservers at Porkbun to `decker.ns.cloudflare.com` and `lara.ns.cloudflare.com`. Cloudflare deletes a zone that stays pending (nameservers not switched) for about four weeks, so if the switch waits longer, check that the zone still exists first.
 2. Once the zone is active, check `dig MX xaurum.in` and send and receive a test email, then check that `https://xaurum.in` and `https://www.xaurum.in` serve the site from Cloudflare.
 3. Only then remove the custom domain from the GitHub Pages settings and turn off the `Deploy to GitHub Pages` workflow.
+4. Make the repository private, as the last step. Do not do this before steps 1-3 are done: on a free GitHub plan a private repository stops serving GitHub Pages, so making it private while Porkbun still points `xaurum.in` at GitHub Pages takes the site down.
 
 ### Vercel
 
