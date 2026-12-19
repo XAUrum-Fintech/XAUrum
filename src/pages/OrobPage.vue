@@ -63,7 +63,7 @@
     <section class="bg-secondary-900 text-white" aria-labelledby="orob-download-heading">
       <div class="container-x flex flex-wrap items-center justify-between gap-8 py-16">
         <div>
-          <h2 id="orob-download-heading" class="text-[clamp(28px,3vw,36px)] leading-[1.15] font-bold tracking-[-0.025em] text-white">Get orob</h2>
+          <h2 id="orob-download-heading" class="text-[clamp(28px,3vw,36px)] leading-[1.15] font-bold tracking-[-0.025em] text-white">Get the orob app</h2>
           <p class="mt-3 text-base text-secondary-300">Compare live gold and silver rates across bullions.</p>
         </div>
         <AppStoreBadges location="orob_download" />

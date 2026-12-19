@@ -20,7 +20,7 @@ export function sitePages({ showConsumerApp = true } = {}) {
       path: '/',
       name: 'home',
       title: "Software for India's gold and silver trade | Xaurum Fintech",
-      description: 'The orob family from Xaurum Fintech: live rate discovery for jewellers, branded trading platforms for bullions, and cloud accounting that keeps your books in sync.',
+      description: "Software for India's gold and silver trade, for bullions, jewellers, wholesalers, manufacturers and retailers. The orob family from Xaurum Fintech: live rates, branded trading platforms and books in sync with Tally.",
     },
     ...(showConsumerApp
       ? [

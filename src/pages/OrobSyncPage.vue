@@ -3,9 +3,10 @@
     <template #title>Your Tally, <span class="text-primary-400">in the cloud.</span></template>
     <template #sub>orob Sync connects the Tally Prime books you already keep to the cloud and keeps them in sync, so your accounts team never keys an entry in twice.</template>
     <template #ctas>
-      <SectionLink to="#contact" class="btn-light" @click="trackEvent('book_demo_click', { link_location: 'sync_hero' })">Contact us</SectionLink>
+      <SectionLink to="#contact" class="btn-light" @click="trackEvent('book_demo_click', { link_location: 'sync_hero' })">See it on your Tally</SectionLink>
       <SectionLink to="#how" class="btn-ghost">How it works</SectionLink>
     </template>
+    <template #note>Pricing on request.</template>
     <template #visual>
       <div
         class="relative h-[440px] w-full max-w-[540px] justify-self-end"

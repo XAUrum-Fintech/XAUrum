@@ -9,10 +9,10 @@ import { describe, expect, it } from 'vitest'
 const publicDir = join(dirname(fileURLToPath(import.meta.url)), '../public')
 
 const legalPages = [
-  { path: 'orob/privacy/index.html', title: 'Privacy Policy moved — orob' },
-  { path: 'orob/terms/index.html', title: 'Terms moved — orob' },
-  { path: 'orob/delete-account/index.html', title: 'Delete your account — orob' },
-  { path: 'orob/support/index.html', title: 'Support — orob' },
+  { path: 'orob/privacy/index.html', title: 'Privacy Policy moved | orob' },
+  { path: 'orob/terms/index.html', title: 'Terms moved | orob' },
+  { path: 'orob/delete-account/index.html', title: 'Delete your account | orob' },
+  { path: 'orob/support/index.html', title: 'Support | orob' },
 ]
 
 describe('legal pages', () => {

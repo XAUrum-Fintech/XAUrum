@@ -16,7 +16,7 @@ describe('the orob consumer app', () => {
 
   it('is named alongside orob Desk and orob Sync on the company and support pages', async () => {
     const { wrapper: company } = await mountWithRouter(CompanyPage)
-    expect(company.text()).toContain("India's bullion trade — orob, orob Desk and orob Sync.")
+    expect(company.text()).toContain("India's gold and silver trade: orob, orob Desk and orob Sync.")
     const { wrapper: support } = await mountWithRouter(SupportPage)
     expect(support.text()).toContain('Need help with orob, orob Desk or orob Sync?')
     expect(routes.find((route) => route.path === '/support').meta.description).toBe('Get help with orob, orob Desk or orob Sync.')
@@ -67,7 +67,7 @@ describe('hiding the orob consumer app with VITE_SHOW_CONSUMER_APP=false', () =>
   it('falls back to naming only orob Desk and orob Sync on the company and support pages', async () => {
     const { hiddenRoutes, HiddenCompany, HiddenSupport, mountHidden } = await loadHidden()
     const { wrapper: company } = await mountHidden(HiddenCompany)
-    expect(company.text()).toContain("India's bullion trade — orob Desk and orob Sync.")
+    expect(company.text()).toContain("India's gold and silver trade: orob Desk and orob Sync.")
     const { wrapper: support } = await mountHidden(HiddenSupport)
     expect(support.text()).toContain('Need help with orob Desk or orob Sync?')
     expect(hiddenRoutes.find((route) => route.path === '/support').meta.description).toBe('Get help with orob Desk or orob Sync.')

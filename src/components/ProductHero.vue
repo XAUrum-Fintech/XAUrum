@@ -21,6 +21,7 @@
         <div class="mt-7 flex flex-wrap gap-3">
           <slot name="ctas" />
         </div>
+        <p v-if="$slots.note" class="mt-4 text-sm text-secondary-400" data-testid="product-note"><slot name="note" /></p>
       </div>
       <slot name="visual" />
     </div>

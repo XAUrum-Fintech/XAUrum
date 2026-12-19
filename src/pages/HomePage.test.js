@@ -3,12 +3,20 @@ import HomePage from '@/pages/HomePage.vue'
 import { mountWithRouter } from '@/testing/mountWithRouter'
 
 describe('HomePage', () => {
-  it('leads with the orob family headline and sub', async () => {
+  it('leads with the whole-trade headline and sub', async () => {
     const { wrapper } = await mountWithRouter(HomePage)
-    expect(wrapper.find('h1').text()).toBe('Know the best rate first.Your brand. Your desk.')
+    expect(wrapper.find('h1').text()).toBe("Software for India's gold and silver trade.")
     expect(wrapper.find('[data-testid="home-tagline"]').text()).toBe(
-      'The orob family from Xaurum Fintech: live rate discovery for jewellers, branded trading platforms for bullions, and cloud accounting that keeps your books in sync.'
+      'For bullions, jewellers, wholesalers, manufacturers and retailers. The orob family from Xaurum Fintech brings live rate discovery, branded trading platforms and cloud accounting that keeps your books in sync.'
     )
+  })
+
+  it('asks visitors to book a demo', async () => {
+    const { wrapper } = await mountWithRouter(HomePage)
+    expect(wrapper.find('header a.btn-light').text()).toBe('Book a demo')
+    expect(wrapper.find('[data-testid="nav-contact"]').text()).toBe('Book a demo')
+    expect(wrapper.find('form button[type="submit"]').text()).toBe('Book a demo')
+    expect(wrapper.text()).not.toContain('Contact us')
   })
 
   it('shows one card per orob product without launch dates', async () => {

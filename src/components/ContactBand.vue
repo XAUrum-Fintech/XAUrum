@@ -18,10 +18,10 @@ import SectionLink from '@/components/SectionLink.vue'
 import { contactEmail } from '@/data/contactSettings'
 import { trackEvent } from '@/lib/analytics'
 
-// The closing band on each product page: "Contact us" goes to the homepage enquiry form.
+// The closing band on each product page: "Book a demo" goes to the homepage enquiry form.
 defineProps({
   heading: { type: String, required: true },
   description: { type: String, required: true },
-  ctaLabel: { type: String, default: 'Contact us' },
+  ctaLabel: { type: String, default: 'Book a demo' },
 })
 </script>

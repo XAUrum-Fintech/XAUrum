@@ -1,6 +1,6 @@
 <template>
   <PageHeader title="Company">
-    Xaurum Fintech builds software for India's bullion trade — {{ productNameList('and') }}.
+    Xaurum Fintech builds software for India's gold and silver trade: {{ productNameList('and') }}.
   </PageHeader>
 
   <main class="container-x grid grid-cols-[repeat(auto-fit,minmax(min(100%,340px),1fr))] items-start gap-6 py-24">

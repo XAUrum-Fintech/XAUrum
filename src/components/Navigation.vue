@@ -21,7 +21,7 @@
         class="ml-auto whitespace-nowrap rounded-lg bg-white px-[18px] py-2.5 text-sm font-bold text-secondary-900 transition-colors hover:bg-secondary-100"
         data-testid="nav-contact"
         @click="trackEvent('book_demo_click', { link_location: 'nav' })"
-      >Contact us</SectionLink>
+      >Book a demo</SectionLink>
 
       <button
         type="button"
@@ -58,7 +58,7 @@ import SectionLink from '@/components/SectionLink.vue'
 import { trackEvent } from '@/lib/analytics'
 
 const props = defineProps({
-  // Product pages highlight "Products" and point "Contact us" at their own contact band.
+  // Product pages highlight "Products" and point "Book a demo" at their own contact band.
   productsActive: { type: Boolean, default: false },
   contactTo: { type: String, default: '/#contact' },
 })

@@ -67,7 +67,7 @@
           class="col-span-full rounded-lg bg-secondary-900 p-3.5 text-center text-[15px] font-bold text-white shadow-lg transition-colors hover:bg-secondary-800 disabled:cursor-wait disabled:opacity-80"
           :disabled="sending"
           :aria-busy="sending ? 'true' : 'false'"
-        >Contact us</button>
+        >Book a demo</button>
 
         <p class="col-span-full text-[13px] leading-normal text-[var(--fg-4)]" data-testid="contact-privacy">We use these details only to reply to your enquiry.</p>
 

@@ -53,3 +53,19 @@ it('links orob store badges from its product page', async () => {
   expect(wrapper.find('a[href="https://apps.apple.com/app/id6768894477"] img').exists()).toBe(true)
   expect(wrapper.find('a[href="https://play.google.com/store/apps/details?id=com.orob.mobile"] img').exists()).toBe(true)
 })
+
+it.each([
+  [OrobDeskPage, '/orob-desk', 'See it with your rates'],
+  [OrobSyncPage, '/orob-sync', 'See it on your Tally'],
+])('says pricing is on request on %#, next to its own demo button', async (component, path, cta) => {
+  const { wrapper } = await mountWithRouter(component, { path })
+  expect(wrapper.find('header a.btn-light').text()).toBe(cta)
+  expect(wrapper.find('[data-testid="product-note"]').text()).toBe('Pricing on request.')
+  expect(wrapper.text()).not.toMatch(/per month|\/mo\b|₹\s?\d[\d,]*\s?(per|\/)/i)
+  expect(wrapper.find('section#contact a.btn-light').text()).toBe('Book a demo')
+})
+
+it('leaves the pricing line off the free orob app', async () => {
+  const { wrapper } = await mountWithRouter(OrobPage, { path: '/orob' })
+  expect(wrapper.find('[data-testid="product-note"]').exists()).toBe(false)
+})
