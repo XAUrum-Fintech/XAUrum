@@ -6,7 +6,7 @@
         <p class="mt-3.5 text-base leading-[1.6] text-secondary-300">{{ description }}</p>
       </div>
       <div class="flex flex-wrap gap-3">
-        <SectionLink to="/#contact" class="btn-light">{{ ctaLabel }}</SectionLink>
+        <SectionLink to="/#contact" class="btn-light" @click="trackEvent('book_demo_click', { link_location: 'contact_band' })">{{ ctaLabel }}</SectionLink>
         <a :href="`mailto:${contactEmail}`" class="btn-ghost" data-testid="contact-email-link">{{ contactEmail }}</a>
       </div>
     </div>
@@ -16,6 +16,7 @@
 <script setup>
 import SectionLink from '@/components/SectionLink.vue'
 import { contactEmail } from '@/data/contactSettings'
+import { trackEvent } from '@/lib/analytics'
 
 // The closing band on each product page: "Contact us" goes to the homepage enquiry form.
 defineProps({

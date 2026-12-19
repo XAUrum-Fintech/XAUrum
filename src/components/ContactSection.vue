@@ -89,6 +89,7 @@
 <script setup>
 import { nextTick, reactive, ref, useTemplateRef, watch } from 'vue'
 import { contactEmail, supportEmail } from '@/data/contactSettings'
+import { trackEvent } from '@/lib/analytics'
 import { interestOptions, normalisePhone, sendEnquiry } from '@/lib/enquiry'
 
 const textFields = [
@@ -167,6 +168,7 @@ async function submit() {
       interests: [...form.interests],
       message: form.message,
     })
+    trackEvent('generate_lead', { method: result.delivery })
     await showThanks(result.delivery)
   } catch {
     failed.value = true

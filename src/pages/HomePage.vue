@@ -11,7 +11,7 @@
         The orob family from Xaurum Fintech: live rate discovery for jewellers, branded trading platforms for bullions, and cloud accounting that keeps your books in sync.
       </p>
       <div class="mt-[22px] flex flex-wrap justify-center gap-3">
-        <SectionLink to="/#contact" class="btn-light">Contact us</SectionLink>
+        <SectionLink to="/#contact" class="btn-light" @click="trackEvent('book_demo_click', { link_location: 'home_hero' })">Contact us</SectionLink>
         <SectionLink to="/#products" class="btn-ghost">Explore the products</SectionLink>
       </div>
       <HeroMock />
@@ -33,7 +33,7 @@
         >
           <div class="flex flex-wrap items-start justify-between gap-3">
             <ProductTile :badge="card.badge" />
-            <AppStoreBadges v-if="card.key === 'orob'" compact />
+            <AppStoreBadges v-if="card.key === 'orob'" compact location="home_card" />
           </div>
           <p class="mt-6 text-xs font-bold tracking-[0.14em] text-[var(--fg-4)]">{{ card.eyebrow }}</p>
           <h3 class="mt-1.5 text-[26px] font-bold tracking-[-0.02em]">{{ card.name }}</h3>
@@ -125,6 +125,7 @@ import Navigation from '@/components/Navigation.vue'
 import ProductTile from '@/components/ProductTile.vue'
 import SectionLink from '@/components/SectionLink.vue'
 import { products } from '@/data/products'
+import { trackEvent } from '@/lib/analytics'
 
 const cardCopy = {
   orob: {

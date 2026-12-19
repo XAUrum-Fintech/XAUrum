@@ -3,7 +3,7 @@
     <template #title>Your Tally, <span class="text-primary-400">in the cloud.</span></template>
     <template #sub>orob Sync connects the Tally Prime books you already keep to the cloud and keeps them in sync, so your accounts team never keys an entry in twice.</template>
     <template #ctas>
-      <SectionLink to="#contact" class="btn-light">Contact us</SectionLink>
+      <SectionLink to="#contact" class="btn-light" @click="trackEvent('book_demo_click', { link_location: 'sync_hero' })">Contact us</SectionLink>
       <SectionLink to="#how" class="btn-ghost">How it works</SectionLink>
     </template>
     <template #visual>
@@ -97,6 +97,7 @@ import LucideIcon from '@/components/LucideIcon.vue'
 import ProductHero from '@/components/ProductHero.vue'
 import SectionLink from '@/components/SectionLink.vue'
 import StepCards from '@/components/StepCards.vue'
+import { trackEvent } from '@/lib/analytics'
 
 const dayBook = [
   { date: '06-Oct', type: 'Sales', party: 'Sri Ganesh Jewellers', amount: '₹5,70,250' },

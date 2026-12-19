@@ -42,7 +42,7 @@ npm run build
 Copy `.env.example` to `.env` and set:
 
 - `VITE_SITE_URL` - public website URL used in canonical addresses, the sitemap and share previews (default `https://xaurum.in`)
-- `VITE_ANALYTICS_ID` - analytics provider ID
+- `VITE_GA_MEASUREMENT_ID` - Google Analytics 4 measurement ID (see below)
 - `VITE_CONTACT_EMAIL` - the inbox that receives Contact us enquiries (default `contact@xaurum.in`)
 - `VITE_ENQUIRY_ENDPOINT` - the CRM Lead Capture address that receives the form (see below)
 - `VITE_SHOW_CONSUMER_APP` - set to `false` to hide the orob consumer app
@@ -58,6 +58,18 @@ The homepage form asks for a name, business, an email or a mobile number (at lea
 - Until the endpoint is set, submitting the form opens the visitor's email app with the enquiry filled in, addressed to `VITE_CONTACT_EMAIL`.
 
 A hidden honeypot field drops most bot submissions.
+
+## Analytics
+
+Google Analytics 4 runs only with the visitor's consent. With `VITE_GA_MEASUREMENT_ID` empty, no analytics code loads and no banner shows. With it set, a banner asks first; `gtag.js` loads only after the visitor accepts, advertising storage stays denied, and the choice is kept in the browser and can be changed from "Cookie settings" in the footer. Declining after accepting stops collection and clears the `_ga` cookies.
+
+Page views come from GA4's enhanced measurement (page changes based on browser history events, on by default). The site also sends:
+
+- `book_demo_click` - any "Book a demo" style button, with `link_location` (`nav`, `home_hero`, `desk_hero`, `sync_hero`, `contact_band`)
+- `generate_lead` - the enquiry form was sent, with `method` (`crm`, or `mailto` while the CRM endpoint is unset)
+- `app_store_click` and `google_play_click` - the store badges, with `link_location` (`home_card`, `orob_hero`, `orob_download`)
+
+Mark `generate_lead` as a key event in GA4. After the move to Cloudflare Pages, register the site in Google Search Console and submit `/sitemap.xml`.
 
 ## CI
 

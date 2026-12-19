@@ -3,7 +3,7 @@
     <template #title>Know the best <span class="text-primary-400">rate first.</span></template>
     <template #sub>One app to compare live gold and silver rates across bullions, with short market-mover updates that explain why prices moved.</template>
     <template #ctas>
-      <AppStoreBadges />
+      <AppStoreBadges location="orob_hero" />
       <SectionLink to="#features" class="btn-ghost">What it does</SectionLink>
     </template>
     <template #visual>
@@ -66,7 +66,7 @@
           <h2 id="orob-download-heading" class="text-[clamp(28px,3vw,36px)] leading-[1.15] font-bold tracking-[-0.025em] text-white">Get orob</h2>
           <p class="mt-3 text-base text-secondary-300">Compare live gold and silver rates across bullions.</p>
         </div>
-        <AppStoreBadges />
+        <AppStoreBadges location="orob_download" />
       </div>
     </section>
   </main>

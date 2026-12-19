@@ -3,7 +3,7 @@
     <template #title>Your rates. Your brand. <span class="text-primary-400">Your desk.</span></template>
     <template #sub>A trading platform on the web and in a dedicated app, under your bullion's name. Stream your rates, take customer orders and manage your book. We build it, host it and keep it running.</template>
     <template #ctas>
-      <SectionLink to="#contact" class="btn-light">Contact us</SectionLink>
+      <SectionLink to="#contact" class="btn-light" @click="trackEvent('book_demo_click', { link_location: 'desk_hero' })">Contact us</SectionLink>
     </template>
     <template #visual>
       <div
@@ -75,6 +75,7 @@ import LiveLabel from '@/components/LiveLabel.vue'
 import ProductHero from '@/components/ProductHero.vue'
 import SectionLink from '@/components/SectionLink.vue'
 import StepCards from '@/components/StepCards.vue'
+import { trackEvent } from '@/lib/analytics'
 
 const formula = [
   { label: 'MCX Gold benchmark', value: '₹1,13,480' },

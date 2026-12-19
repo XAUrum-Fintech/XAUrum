@@ -34,6 +34,7 @@
 
       <div class="mt-10 border-t border-[var(--border-1)] pt-6 text-[13px] text-[var(--fg-4)]">
         &copy; {{ currentYear }} {{ siteDetails.legalName }}. All rights reserved. {{ note }}
+        <button v-if="measurementId" type="button" class="ml-1 underline transition-colors hover:text-primary-800" data-testid="consent-settings" @click="openConsentChoice">Cookie settings</button>
       </div>
     </div>
   </footer>
@@ -45,6 +46,7 @@ import { useRoute } from 'vue-router'
 import BrandLogo from '@/components/BrandLogo.vue'
 import SectionLink from '@/components/SectionLink.vue'
 import { contactEmail, supportEmail } from '@/data/contactSettings'
+import { measurementId, openConsentChoice } from '@/lib/analytics'
 import { products } from '@/data/products'
 import { siteDetails } from '@/data/siteDetails'
 
