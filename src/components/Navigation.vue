@@ -58,7 +58,8 @@ import SectionLink from '@/components/SectionLink.vue'
 import { trackEvent } from '@/lib/analytics'
 
 const props = defineProps({
-  // Product pages highlight "Products" and point "Book a demo" at their own contact band.
+  // Product pages highlight "Products"; pages with their own contact band (see contactBandPages in
+  // src/router/index.js) point "Book a demo" at it instead of the home page form.
   productsActive: { type: Boolean, default: false },
   contactTo: { type: String, default: '/#contact' },
 })
