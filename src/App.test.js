@@ -42,4 +42,18 @@ describe('App shell', () => {
     expect(home.find('[data-testid="nav-contact"]').attributes('href')).toBe('/#contact')
     home.unmount()
   })
+
+  // A "Book a demo" button must land on an enquiry section: the page's own, or the home page's form.
+  it('sends Book a demo to a contact section that exists on every page', async () => {
+    for (const route of routes.filter((r) => r.name !== 'not-found')) {
+      const wrapper = await mountApp(route.path)
+      const href = wrapper.find('[data-testid="nav-contact"]').attributes('href')
+      const [path, hash] = href.split('#')
+      expect(hash, route.path).toBe('contact')
+      const target = path === route.path ? wrapper : await mountApp(path)
+      expect(target.find('#contact').exists(), `${route.path} -> ${href}`).toBe(true)
+      if (target !== wrapper) target.unmount()
+      wrapper.unmount()
+    }
+  })
 })

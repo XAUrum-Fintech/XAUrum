@@ -13,6 +13,8 @@ const pageComponents = {
 }
 
 const productPages = ['orob', 'orob-desk', 'orob-sync']
+// Pages with their own enquiry band (#contact); every other page sends "Book a demo" to the home page form.
+const contactBandPages = ['orob-desk', 'orob-sync']
 
 // Titles and descriptions live in src/seo/pages.js, which the build also reads to write each page's HTML head.
 export const routes = [
@@ -25,6 +27,7 @@ export const routes = [
       description: page.description,
       indexable: true,
       product: productPages.includes(page.name),
+      contactBand: contactBandPages.includes(page.name),
     },
   })),
   {

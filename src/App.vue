@@ -1,6 +1,6 @@
 <template>
   <SkipLink />
-  <Navigation :products-active="isProductPage" :contact-to="isProductPage ? '#contact' : '/#contact'" />
+  <Navigation :products-active="isProductPage" :contact-to="route.meta.contactBand ? '#contact' : '/#contact'" />
   <div id="content" tabindex="-1" class="focus:outline-none">
     <RouterView />
   </div>
