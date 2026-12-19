@@ -6,6 +6,7 @@
       rel="noopener noreferrer"
       aria-label="Download orob on the App Store"
       class="block transition-opacity hover:opacity-80"
+      @click="trackEvent('app_store_click', { link_location: location })"
     >
       <img
         src="/brand/app-store-badge.svg"
@@ -19,6 +20,7 @@
       rel="noopener noreferrer"
       aria-label="Get orob on Google Play"
       class="block transition-opacity hover:opacity-80"
+      @click="trackEvent('google_play_click', { link_location: location })"
     >
       <img
         src="/brand/google-play-badge.png"
@@ -30,5 +32,11 @@
 </template>
 
 <script setup>
-defineProps({ compact: { type: Boolean, default: false } })
+import { trackEvent } from '@/lib/analytics'
+
+// location names where the badges sit, for the store-click events.
+defineProps({
+  compact: { type: Boolean, default: false },
+  location: { type: String, required: true },
+})
 </script>

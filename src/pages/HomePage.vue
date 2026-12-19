@@ -1,19 +1,19 @@
 <template>
   <header class="relative overflow-hidden bg-secondary-900 text-white">
     <div class="pointer-events-none absolute top-[300px] left-1/2 size-[640px] -translate-x-1/2 rounded-full bg-primary-600 opacity-[0.14] blur-[140px]" aria-hidden="true" />
-    <Navigation />
 
     <div class="relative px-[var(--page-gutter)] pt-5 text-center">
       <h1 class="mx-auto max-w-[56rem] text-[clamp(36px,4.6vw,54px)] leading-[1.03] font-extrabold tracking-[-0.035em] text-balance text-white" data-testid="home-headline">
-        Know the best rate first.<br><span class="text-primary-400">Your brand. Your desk.</span>
+        Software for India's <span class="text-primary-400">gold and silver trade.</span>
       </h1>
       <p class="mx-auto mt-3.5 max-w-[40rem] text-[clamp(16px,1.4vw,18px)] leading-[1.6] text-pretty text-secondary-400" data-testid="home-tagline">
-        The orob family from Xaurum Fintech: live rate discovery for jewellers, branded trading platforms for bullions, and cloud accounting that keeps your books in sync.
+        For bullions, jewellers, wholesalers, manufacturers and retailers. The orob family from Xaurum Fintech brings live rate discovery, branded trading platforms and cloud accounting that keeps your books in sync.
       </p>
       <div class="mt-[22px] flex flex-wrap justify-center gap-3">
-        <SectionLink to="/#contact" class="btn-light">Contact us</SectionLink>
+        <SectionLink to="/#contact" class="btn-light" @click="trackEvent('book_demo_click', { link_location: 'home_hero' })">Book a demo</SectionLink>
         <SectionLink to="/#products" class="btn-ghost">Explore the products</SectionLink>
       </div>
+      <MockCaption class="mt-8" />
       <HeroMock />
     </div>
   </header>
@@ -22,7 +22,7 @@
     <section id="products" class="container-x scroll-mt-0 py-[104px]" aria-labelledby="products-heading">
       <div class="flex flex-col gap-2.5">
         <h2 id="products-heading" class="text-[clamp(30px,3.4vw,40px)] leading-[1.1] font-bold tracking-[-0.025em] text-[var(--fg-1)]">The orob family</h2>
-        <p class="text-lg leading-normal text-[var(--fg-3)]">Purpose-built for Indian bullion markets.</p>
+        <p class="text-lg leading-normal text-[var(--fg-3)]">Purpose-built for how India's gold and silver trade works.</p>
       </div>
       <div class="mt-10 grid grid-cols-[repeat(auto-fit,minmax(min(100%,300px),1fr))] gap-6">
         <article
@@ -33,7 +33,7 @@
         >
           <div class="flex flex-wrap items-start justify-between gap-3">
             <ProductTile :badge="card.badge" />
-            <AppStoreBadges v-if="card.key === 'orob'" compact />
+            <AppStoreBadges v-if="card.key === 'orob'" compact location="home_card" />
           </div>
           <p class="mt-6 text-xs font-bold tracking-[0.14em] text-[var(--fg-4)]">{{ card.eyebrow }}</p>
           <h3 class="mt-1.5 text-[26px] font-bold tracking-[-0.02em]">{{ card.name }}</h3>
@@ -56,7 +56,7 @@
         <div class="flex flex-wrap items-end justify-between gap-x-12 gap-y-4">
           <div class="flex flex-col gap-2.5">
             <p class="flex items-center gap-2.5"><AiTag /><span class="eyebrow text-primary-400">INTELLIGENCE BUILT IN</span></p>
-            <h2 id="ai-heading" class="text-[clamp(28px,3vw,36px)] leading-[1.15] font-bold tracking-[-0.025em] text-balance text-white">AI that does the bullion busywork.</h2>
+            <h2 id="ai-heading" class="text-[clamp(28px,3vw,36px)] leading-[1.15] font-bold tracking-[-0.025em] text-balance text-white">AI that does the trade's busywork.</h2>
           </div>
           <p class="max-w-[26rem] text-[15px] leading-[1.6] text-secondary-400">Built into each orob product, working on your own rates, orders and books, so your team decides faster.</p>
         </div>
@@ -77,7 +77,7 @@
       <div class="container-x grid grid-cols-[repeat(auto-fit,minmax(min(100%,340px),1fr))] items-start gap-x-[72px] gap-y-12 py-[88px]">
         <div>
           <p class="eyebrow text-primary-700">COMPANY</p>
-          <h2 id="company-heading" class="mt-3.5 text-[clamp(30px,3.4vw,40px)] leading-[1.15] font-bold tracking-[-0.025em] text-balance text-[var(--fg-1)]">An AI-first company that knows the bullion trade.</h2>
+          <h2 id="company-heading" class="mt-3.5 text-[clamp(30px,3.4vw,40px)] leading-[1.15] font-bold tracking-[-0.025em] text-balance text-[var(--fg-1)]">An AI-first company that knows the gold and silver trade.</h2>
           <p class="mt-[18px] max-w-[32rem] text-[17px] leading-[1.6] text-pretty text-[var(--fg-3)]">Xaurum Fintech builds software for India's precious-metals business. Our team brings together experience in financial technology, commodity markets and the bullion trade, and we build AI into every product from day one, not as an add-on.</p>
           <p class="mt-6 max-w-[32rem] text-sm leading-[1.6] text-[var(--fg-4)]">The name comes from <span class="font-num font-semibold text-[var(--fg-2)]">XAU</span>, the market code for gold, and <em>aurum</em>, Latin for gold.</p>
         </div>
@@ -121,10 +121,11 @@ import AppStoreBadges from '@/components/AppStoreBadges.vue'
 import ContactSection from '@/components/ContactSection.vue'
 import HeroMock from '@/components/HeroMock.vue'
 import LucideIcon from '@/components/LucideIcon.vue'
-import Navigation from '@/components/Navigation.vue'
+import MockCaption from '@/components/MockCaption.vue'
 import ProductTile from '@/components/ProductTile.vue'
 import SectionLink from '@/components/SectionLink.vue'
 import { products } from '@/data/products'
+import { trackEvent } from '@/lib/analytics'
 
 const cardCopy = {
   orob: {
@@ -176,15 +177,15 @@ const allAiFeatures = [
 const aiFeatures = computed(() => allAiFeatures.filter((item) => products.some((product) => product.key === item.key)))
 
 const pillars = [
-  { icon: 'sparkles', title: 'AI first', body: 'Every product is designed around models that read markets, positions and books, so dealers spend less time on routine work.' },
+  { icon: 'sparkles', title: 'AI first', body: 'Every product is designed around models that read markets, positions and books, so your team spends less time on routine work.' },
   { icon: 'landmark', title: 'Fintech', body: 'Cloud-native, multi-tenant platforms built to the security and reliability standards that financial software demands.' },
-  { icon: 'chart-candlestick', title: 'Markets', body: 'We understand how MCX, spot and currency moves flow into a dealer’s rates, hedges and margins.' },
+  { icon: 'chart-candlestick', title: 'Markets', body: 'We understand how MCX, spot and currency moves flow into the rates, hedges and margins you set.' },
   { icon: 'coins', title: 'Precious metals', body: 'Built around how gold and silver are actually priced, traded, delivered and accounted for in India.' },
 ]
 
 const securityItems = [
   { icon: 'database', title: 'Isolated tenant data', body: "Row-level security keeps each bullion's data separate at the database." },
-  { icon: 'lock', title: 'Encrypted in transit', body: 'Rates, orders and books move over encrypted connections end to end.' },
-  { icon: 'activity', title: 'Hosted and monitored', body: 'Cloud-native and watched around the clock. Updates ship without disrupting your trading day.' },
+  { icon: 'lock', title: 'Encrypted in transit', body: 'Rates, orders and books move over encrypted connections.' },
+  { icon: 'activity', title: 'Hosted and monitored', body: 'Cloud-native and continuously monitored. Updates ship without disrupting your trading day.' },
 ]
 </script>

@@ -50,13 +50,15 @@ jobs:
       - name: Build
         env:
           VITE_CONTACT_EMAIL: ${{ vars.VITE_CONTACT_EMAIL }}
-          VITE_CONTACT_FORM_KEY: ${{ vars.VITE_CONTACT_FORM_KEY }}
+          VITE_ENQUIRY_ENDPOINT: ${{ vars.VITE_ENQUIRY_ENDPOINT }}
           VITE_SHOW_CONSUMER_APP: ${{ vars.VITE_SHOW_CONSUMER_APP }}
+          VITE_SITE_URL: ${{ vars.VITE_SITE_URL }}
+          VITE_GA_MEASUREMENT_ID: ${{ vars.VITE_GA_MEASUREMENT_ID }}
         run: npm run build
 
-      - name: Add GitHub Pages SPA fallback and optional CNAME
+      # The build writes one HTML file per page plus 404.html (see build/sitePages.js).
+      - name: Add optional CNAME
         run: |
-          cp dist/index.html dist/404.html
           touch dist/.nojekyll
           if [ -n "$CUSTOM_DOMAIN" ]; then
             echo "$CUSTOM_DOMAIN" > dist/CNAME

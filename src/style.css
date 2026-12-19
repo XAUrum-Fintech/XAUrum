@@ -28,7 +28,7 @@
   --color-orob: #0B7285;
   --color-orob-badge: #35AEBB;
   --color-mock: #121c33;
-  --color-buy: #16a34a;
+  --color-buy: #15803d;
   --color-live: #22c55e;
   --color-up: #4ade80;
   --color-down: #f87171;
@@ -41,8 +41,8 @@
   --text-xl--line-height: 1.55;
   --text-2xl--line-height: 1.55;
 
-  --font-sans: 'Manrope', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  --font-data: 'Inter', 'Manrope', system-ui, sans-serif;
+  --font-sans: 'Manrope Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-data: 'Inter Variable', 'Manrope Variable', system-ui, sans-serif;
 
   --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
   --shadow-lg: 0 10px 15px -3px rgba(15, 23, 42, 0.10), 0 4px 6px -4px rgba(15, 23, 42, 0.05);

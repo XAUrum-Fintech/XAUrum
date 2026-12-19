@@ -1,6 +1,6 @@
 <template>
   <div
-    class="relative mx-auto mt-9 h-[410px] max-w-[1060px]"
+    class="relative mx-auto mt-3 h-[410px] max-w-[1060px]"
     role="img"
     aria-label="Illustration of orob Desk: a bullion's branded live-rate page with buy and sell prices and an order panel, and the same rates on a phone. Prices are illustrative."
     data-testid="hero-mock"
@@ -13,24 +13,24 @@
       <div class="flex">
         <div class="min-w-0 flex-[1.6] px-6 py-[18px]">
           <div class="flex items-center gap-2.5">
-            <div class="grid size-[30px] place-items-center rounded-[7px] bg-primary-600 text-xs font-extrabold">YB</div>
+            <div class="grid size-[30px] place-items-center rounded-[7px] bg-primary-700 text-xs font-extrabold">YB</div>
             <span class="font-bold">Your Bullion House</span>
             <LiveLabel class="ml-auto" />
           </div>
-          <div class="mt-3.5 grid grid-cols-[minmax(0,1.4fr)_1fr_1fr] pb-2 text-[11px] font-bold tracking-[0.14em] text-secondary-500">
+          <div class="mt-3.5 grid grid-cols-[minmax(0,1.4fr)_1fr_1fr] gap-x-3 pb-2 text-[11px] font-bold tracking-[0.14em] text-secondary-400">
             <span>PRODUCT</span><span class="text-right">BUY</span><span class="text-right">SELL</span>
           </div>
-          <div v-for="row in rows" :key="row.name" class="grid grid-cols-[minmax(0,1.4fr)_1fr_1fr] items-center border-t border-white/8 py-2.5">
+          <div v-for="row in rows" :key="row.name" class="grid grid-cols-[minmax(0,1.4fr)_1fr_1fr] items-center gap-x-3 border-t border-white/8 py-2.5">
             <div>
               <div class="text-sm font-bold">{{ row.name }}</div>
-              <div class="text-xs text-secondary-500">{{ row.unit }}</div>
+              <div class="text-xs text-secondary-400">{{ row.unit }}</div>
             </div>
             <div class="font-num text-right text-base font-semibold text-secondary-300">{{ row.buy }}</div>
             <div class="font-num text-right text-[17px] font-bold transition-colors duration-[400ms]" :style="{ color: row.flash }">{{ row.sell }}</div>
           </div>
         </div>
         <div class="hidden min-w-0 flex-1 border-l border-white/8 px-6 py-[18px] min-[760px]:block">
-          <div class="text-[11px] font-bold tracking-[0.14em] text-secondary-500">PLACE ORDER</div>
+          <div class="text-[11px] font-bold tracking-[0.14em] text-secondary-400">PLACE ORDER</div>
           <div class="mt-2.5 grid grid-cols-2 rounded-[10px] bg-white/6 p-1">
             <span class="rounded-[7px] bg-buy p-2 text-center text-[13px] font-bold">Buy</span>
             <span class="p-2 text-center text-[13px] font-bold text-secondary-400">Sell</span>
@@ -42,19 +42,19 @@
           <div class="mt-2.5 flex justify-between text-[13px] text-secondary-400">
             <span>Estimated</span><span class="font-num font-semibold text-white">{{ estimate }}</span>
           </div>
-          <div class="mt-3 rounded-lg bg-primary-600 p-2.5 text-center text-sm font-bold">Review order</div>
+          <div class="mt-3 rounded-lg bg-primary-700 p-2.5 text-center text-sm font-bold">Review order</div>
         </div>
       </div>
     </div>
 
     <div class="absolute top-11 right-0 hidden h-[378px] w-[232px] overflow-hidden rounded-[32px] border-6 border-secondary-800 bg-secondary-900 text-left shadow-[0_40px_80px_-20px_rgba(0,0,0,.7)] min-[1100px]:block">
       <div class="flex items-center gap-2 px-3.5 pt-6 pb-3">
-        <div class="grid size-6 place-items-center rounded-md bg-primary-600 text-[10px] font-extrabold">YB</div>
+        <div class="grid size-6 place-items-center rounded-md bg-primary-700 text-[10px] font-extrabold">YB</div>
         <span class="text-[13px] font-bold">Your Bullion House</span>
       </div>
       <div v-for="row in rows" :key="row.name" class="mx-3 mb-2 rounded-xl border border-white/8 bg-mock px-3 py-[11px]">
         <div class="flex justify-between text-xs">
-          <span class="font-bold">{{ row.name }}</span><span class="text-secondary-500">{{ row.unit }}</span>
+          <span class="font-bold">{{ row.name }}</span><span class="text-secondary-400">{{ row.unit }}</span>
         </div>
         <div class="font-num mt-1 text-lg font-bold transition-colors duration-[400ms]" :style="{ color: row.flash }">{{ row.sell }}</div>
       </div>

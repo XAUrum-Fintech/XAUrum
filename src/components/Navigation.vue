@@ -1,5 +1,5 @@
 <template>
-  <nav class="relative" aria-label="Main">
+  <nav class="sticky top-0 z-40 bg-secondary-900 text-white min-[900px]:static" aria-label="Main">
     <div class="container-x flex items-center gap-3 py-3 min-[900px]:gap-[44px]">
       <RouterLink to="/" data-testid="nav-brand">
         <BrandLogo on-dark />
@@ -20,7 +20,8 @@
         :to="contactTo"
         class="ml-auto whitespace-nowrap rounded-lg bg-white px-[18px] py-2.5 text-sm font-bold text-secondary-900 transition-colors hover:bg-secondary-100"
         data-testid="nav-contact"
-      >Contact us</SectionLink>
+        @click="trackEvent('book_demo_click', { link_location: 'nav' })"
+      >Book a demo</SectionLink>
 
       <button
         type="button"
@@ -54,9 +55,11 @@ import { computed, ref } from 'vue'
 import BrandLogo from '@/components/BrandLogo.vue'
 import LucideIcon from '@/components/LucideIcon.vue'
 import SectionLink from '@/components/SectionLink.vue'
+import { trackEvent } from '@/lib/analytics'
 
 const props = defineProps({
-  // Product pages highlight "Products" and point "Contact us" at their own contact band.
+  // Product pages highlight "Products"; pages with their own contact band (see contactBandPages in
+  // src/router/index.js) point "Book a demo" at it instead of the home page form.
   productsActive: { type: Boolean, default: false },
   contactTo: { type: String, default: '/#contact' },
 })

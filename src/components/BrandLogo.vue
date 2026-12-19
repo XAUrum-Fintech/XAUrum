@@ -22,7 +22,7 @@
       <path d="M37 18H46V27" :stroke="`url(#${gradientId})`" stroke-width="4" stroke-linecap="square" />
     </svg>
     <span class="flex items-baseline gap-[7px] leading-none">
-      <span class="font-bold tracking-[-0.035em]" :style="{ fontSize: `${wordSize}px`, color: ink }">xaurum</span> <span class="font-semibold tracking-[0.02em] text-primary-600" :style="{ fontSize: `${subSize}px` }">fintech</span>
+      <span class="font-bold tracking-[-0.035em]" :style="{ fontSize: `${wordSize}px`, color: ink }">xaurum</span> <span class="font-semibold tracking-[0.02em]" :class="onDark ? 'text-primary-600' : 'text-primary-700'" :style="{ fontSize: `${subSize}px` }">fintech</span>
     </span>
   </span>
 </template>

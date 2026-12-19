@@ -3,18 +3,19 @@
     <template #title>Your rates. Your brand. <span class="text-primary-400">Your desk.</span></template>
     <template #sub>A trading platform on the web and in a dedicated app, under your bullion's name. Stream your rates, take customer orders and manage your book. We build it, host it and keep it running.</template>
     <template #ctas>
-      <SectionLink to="#contact" class="btn-light">Contact us</SectionLink>
+      <SectionLink to="#contact" class="btn-light" @click="trackEvent('book_demo_click', { link_location: 'desk_hero' })">See it with your rates</SectionLink>
     </template>
+    <template #note>Pricing on request.</template>
     <template #visual>
       <div
-        class="flex w-full max-w-[520px] flex-col gap-4 justify-self-end"
+        class="flex w-full max-w-[520px] flex-col gap-4"
         role="img"
         aria-label="Illustration of an orob Desk price formula for Gold 999, 10 g: MCX Gold benchmark ₹1,13,480 plus ₹420 premium plus ₹150 retail markup gives a sell rate of ₹1,14,050, and a new buy order arriving. Values are illustrative."
         data-testid="orob-desk-illustration"
       >
         <div class="rounded-2xl border border-white/12 bg-mock p-6 shadow-[0_40px_80px_-20px_rgba(0,0,0,.6)]">
           <div class="flex items-center gap-2.5">
-            <span class="text-[11px] font-bold tracking-[0.14em] text-secondary-500">PRICE FORMULA</span>
+            <span class="text-[11px] font-bold tracking-[0.14em] text-secondary-400">PRICE FORMULA</span>
             <LiveLabel class="ml-auto" />
           </div>
           <div class="mt-1.5 text-lg font-bold">Gold 999 · 10 g</div>
@@ -75,6 +76,7 @@ import LiveLabel from '@/components/LiveLabel.vue'
 import ProductHero from '@/components/ProductHero.vue'
 import SectionLink from '@/components/SectionLink.vue'
 import StepCards from '@/components/StepCards.vue'
+import { trackEvent } from '@/lib/analytics'
 
 const formula = [
   { label: 'MCX Gold benchmark', value: '₹1,13,480' },
@@ -85,7 +87,7 @@ const formula = [
 const features = [
   { icon: 'radio', title: 'Live rate streaming', body: 'Your rates on a branded website and app, updating the moment the market moves.' },
   { icon: 'calculator', title: 'Price formula engine', body: 'Set premiums and markups on MCX or spot benchmarks, with different rates for each customer group.' },
-  { icon: 'split', title: 'Order management', body: 'Market, limit and stop orders from customers, confirmed on your dealing desk.' },
+  { icon: 'split', title: 'Order management', body: 'Market, limit and stop orders from customers, confirmed by your team.' },
   { icon: 'users', title: 'Customers and limits', body: 'Onboard customers, group them and set trading limits that are checked on every order.' },
   { icon: 'file-text', title: 'Invoicing and ledger', body: 'Every confirmed order flows into invoices and customer ledgers, with no re-entry.' },
   { icon: 'activity', title: 'Risk and MTM monitor', body: 'See your open position and mark-to-market across metals in real time.' },
@@ -94,7 +96,7 @@ const features = [
 const aiSteps = [
   { title: 'Watches your position', body: 'Your net long or short in each metal is updated with every confirmed order.' },
   { title: 'Alerts you when exposure builds', body: 'Set your own thresholds and get a heads-up when your open position crosses them.' },
-  { title: 'You stay in control', body: 'Nothing is placed without your confirmation on the dealing desk.' },
+  { title: 'You stay in control', body: 'Nothing is placed without your confirmation.' },
 ]
 
 const goingLive = [

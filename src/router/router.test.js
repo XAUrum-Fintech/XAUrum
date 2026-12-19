@@ -30,6 +30,12 @@ describe('scrollBehavior', () => {
     expect(scrollBehavior(page('/', '#contact'), page('/'), null)).toEqual({ el: '#contact', behavior: 'smooth' })
   })
 
+  it('stops a section below the pinned navigation on phones', () => {
+    vi.stubGlobal('matchMedia', (query) => ({ matches: query === '(max-width: 899px)' }))
+    expect(scrollBehavior(page('/', '#contact'), page('/'), null)).toEqual({ el: '#contact', top: 72, behavior: 'smooth' })
+    vi.unstubAllGlobals()
+  })
+
   it('waits for the next page to render before jumping to its section', async () => {
     vi.useFakeTimers()
     const pending = scrollBehavior(page('/', '#contact'), page('/orob-desk'), null)
