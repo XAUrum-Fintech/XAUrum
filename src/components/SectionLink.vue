@@ -5,6 +5,7 @@
 <script setup>
 import { computed } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
+import { pinnedNavOffset, prefersReducedMotion } from '@/router'
 
 // A link to a page section such as "/#contact" or "#contact". When the section is on the current
 // page it scrolls there even if the URL already carries that hash, which a plain RouterLink would ignore.
@@ -22,10 +23,6 @@ const target = computed(() => {
 
 const href = computed(() => (router ? router.resolve(target.value).href : props.to))
 
-function prefersReducedMotion() {
-  return typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
-}
-
 function onClick(event) {
   if (!router || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
     return
@@ -33,7 +30,10 @@ function onClick(event) {
   event.preventDefault()
   const { path, hash } = target.value
   if (path === route.path && hash && hash === route.hash) {
-    document.getElementById(hash.slice(1))?.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth' })
+    const section = document.getElementById(hash.slice(1))
+    if (section) {
+      window.scrollTo({ top: section.getBoundingClientRect().top + window.scrollY - pinnedNavOffset(), behavior: prefersReducedMotion() ? 'auto' : 'smooth' })
+    }
     return
   }
   // The router's scrollBehavior scrolls to the hash once the page has rendered.

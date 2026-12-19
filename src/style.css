@@ -95,13 +95,6 @@
     outline: 2px solid var(--color-primary-500);
     outline-offset: 2px;
   }
-
-  /* On phones the navigation stays pinned to the top, so linked sections stop below it. */
-  @media (max-width: 899px) {
-    [id] {
-      scroll-margin-top: 72px;
-    }
-  }
 }
 
 @layer components {

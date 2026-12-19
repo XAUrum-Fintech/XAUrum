@@ -35,14 +35,14 @@ export const routes = [
   },
 ]
 
-function prefersReducedMotion() {
+export function prefersReducedMotion() {
   return typeof window !== 'undefined' && typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
 }
 
 // On phones the navigation is pinned to the top (see Navigation.vue), so a section must stop below it.
 export const pinnedNavHeight = 72
 
-function pinnedNavOffset() {
+export function pinnedNavOffset() {
   return typeof window !== 'undefined' && typeof window.matchMedia === 'function' && window.matchMedia('(max-width: 899px)').matches ? pinnedNavHeight : 0
 }
 

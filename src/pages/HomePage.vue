@@ -19,7 +19,7 @@
   </header>
 
   <main>
-    <section id="products" class="container-x py-[104px] min-[900px]:scroll-mt-0" aria-labelledby="products-heading">
+    <section id="products" class="container-x scroll-mt-0 py-[104px]" aria-labelledby="products-heading">
       <div class="flex flex-col gap-2.5">
         <h2 id="products-heading" class="text-[clamp(30px,3.4vw,40px)] leading-[1.1] font-bold tracking-[-0.025em] text-[var(--fg-1)]">The orob family</h2>
         <p class="text-lg leading-normal text-[var(--fg-3)]">Purpose-built for how India's gold and silver trade works.</p>
