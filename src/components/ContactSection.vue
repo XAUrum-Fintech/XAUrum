@@ -19,21 +19,23 @@
         data-testid="contact-form"
         @submit.prevent="submit"
       >
-        <label v-for="field in textFields" :key="field.name" class="flex flex-col gap-1.5">
-          <span class="text-[13px] font-semibold text-[var(--fg-2)]">{{ field.label }}</span>
-          <input
-            :ref="field.name === 'name' ? 'firstInput' : undefined"
-            v-model.trim="form[field.name]"
-            :name="field.name"
-            :type="field.type"
-            :autocomplete="field.autocomplete"
-            :inputmode="field.inputmode"
-            :required="field.required"
-            :aria-describedby="field.hint ? 'contact-reach-hint' : undefined"
-            class="input"
-          />
-        </label>
-        <p id="contact-reach-hint" class="col-span-full -mt-1 text-[13px] text-[var(--fg-4)]">Give us an email or a mobile number, or both.</p>
+        <template v-for="field in textFields" :key="field.name">
+          <label class="flex flex-col gap-1.5">
+            <span class="text-[13px] font-semibold text-[var(--fg-2)]">{{ field.label }}</span>
+            <input
+              :ref="field.name === 'name' ? 'firstInput' : undefined"
+              v-model.trim="form[field.name]"
+              :name="field.name"
+              :type="field.type"
+              :autocomplete="field.autocomplete"
+              :inputmode="field.inputmode"
+              :required="field.required"
+              :aria-describedby="field.hint ? 'contact-reach-hint' : undefined"
+              class="input"
+            />
+          </label>
+          <p v-if="field.name === 'phone'" id="contact-reach-hint" class="col-span-full -mt-1 text-[13px] text-[var(--fg-4)]">Give us an email or a mobile number, or both.</p>
+        </template>
 
         <fieldset class="col-span-full flex flex-col gap-2">
           <legend class="mb-2 text-[13px] font-semibold text-[var(--fg-2)]">Interested in</legend>

@@ -1,7 +1,7 @@
 <template>
   <footer class="bg-white">
     <div class="container-x pt-14 pb-10">
-      <div class="grid grid-cols-[repeat(auto-fit,minmax(180px,1fr))] gap-10">
+      <div class="grid grid-cols-[repeat(auto-fit,minmax(150px,1fr))] gap-10">
         <div class="col-span-2 min-w-0">
           <RouterLink to="/" class="flex w-fit">
             <BrandLogo :mark-size="27" :word-size="22" :sub-size="10" />
@@ -21,8 +21,14 @@
         <div class="flex flex-col gap-2.5 text-sm">
           <h2 class="text-xs font-bold tracking-[0.14em] text-[var(--fg-1)]">COMPANY</h2>
           <SectionLink to="/#company" class="text-[var(--fg-3)] transition-colors hover:text-primary-800">About</SectionLink>
+          <RouterLink to="/company" class="text-[var(--fg-3)] transition-colors hover:text-primary-800">Company details</RouterLink>
           <SectionLink to="/#security" class="text-[var(--fg-3)] transition-colors hover:text-primary-800">Security</SectionLink>
           <RouterLink to="/support" class="text-[var(--fg-3)] transition-colors hover:text-primary-800">Support</RouterLink>
+        </div>
+
+        <div v-if="showConsumerApp" class="flex flex-col gap-2.5 text-sm" data-testid="footer-legal">
+          <h2 class="text-xs font-bold tracking-[0.14em] text-[var(--fg-1)]">LEGAL</h2>
+          <a v-for="link in legalLinks" :key="link.href" :href="link.href" class="text-[var(--fg-3)] transition-colors hover:text-primary-800">{{ link.label }}</a>
         </div>
 
         <div class="flex flex-col gap-2.5 text-sm">
@@ -33,7 +39,7 @@
       </div>
 
       <div class="mt-10 border-t border-[var(--border-1)] pt-6 text-[13px] text-[var(--fg-4)]">
-        &copy; {{ currentYear }} {{ siteDetails.legalName }}. All rights reserved. {{ note }}
+        &copy; {{ currentYear }} {{ siteDetails.legalName }}. All rights reserved. Prices in sample screens are illustrative, not live rates.
         <button v-if="measurementId" type="button" class="ml-1 underline transition-colors hover:text-primary-800" data-testid="consent-settings" @click="openConsentChoice">Cookie settings</button>
       </div>
     </div>
@@ -41,19 +47,22 @@
 </template>
 
 <script setup>
-import { computed } from 'vue'
-import { useRoute } from 'vue-router'
 import BrandLogo from '@/components/BrandLogo.vue'
 import SectionLink from '@/components/SectionLink.vue'
 import { contactEmail, supportEmail } from '@/data/contactSettings'
 import { measurementId, openConsentChoice } from '@/lib/analytics'
 import { products } from '@/data/products'
 import { siteDetails } from '@/data/siteDetails'
+import { showConsumerApp } from '@/data/siteFlags'
 
-const route = useRoute()
 const currentYear = new Date().getFullYear()
-const footerProducts = products.filter((product) => !product.consumer)
+const footerProducts = products
 
-// The homepage shows benchmark rates; product pages show illustrative ones.
-const note = computed(() => route?.meta?.footerNote ?? 'Benchmark rates shown are indicative.')
+// The orob app's own policies. Privacy and terms live on orob.app; the account deletion page is a static page of this
+// site outside the app, so these are plain links, not router links.
+const legalLinks = [
+  { label: 'orob privacy policy', href: 'https://orob.app/privacy' },
+  { label: 'orob terms', href: 'https://orob.app/terms' },
+  { label: 'Delete your orob account', href: '/orob/delete-account/' },
+]
 </script>

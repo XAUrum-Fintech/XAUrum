@@ -14,7 +14,6 @@ describe('HomePage', () => {
   it('asks visitors to book a demo', async () => {
     const { wrapper } = await mountWithRouter(HomePage)
     expect(wrapper.find('header a.btn-light').text()).toBe('Book a demo')
-    expect(wrapper.find('[data-testid="nav-contact"]').text()).toBe('Book a demo')
     expect(wrapper.find('form button[type="submit"]').text()).toBe('Book a demo')
     expect(wrapper.text()).not.toContain('Contact us')
   })
@@ -46,6 +45,11 @@ describe('HomePage', () => {
     const hrefs = wrapper.findAll('header a').map((link) => link.attributes('href'))
     expect(hrefs).toContain('/#contact')
     expect(hrefs).toContain('/#products')
+  })
+
+  it('captions the sample screen as illustrative', async () => {
+    const { wrapper } = await mountWithRouter(HomePage)
+    expect(wrapper.find('header [data-testid="mock-caption"]').text()).toBe('Sample screen. Prices are illustrative.')
   })
 
   it('never lists a price tier', async () => {

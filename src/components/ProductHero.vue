@@ -1,7 +1,6 @@
 <template>
   <header class="relative overflow-hidden bg-secondary-900 text-white">
     <div class="pointer-events-none absolute top-[120px] right-[-120px] size-[560px] rounded-full bg-primary-600 opacity-[0.14] blur-[140px]" aria-hidden="true" />
-    <Navigation products-active contact-to="#contact" />
     <ProductSwitcher :current="product.key" />
 
     <div class="container-x relative grid grid-cols-[repeat(auto-fit,minmax(min(100%,420px),1fr))] items-center gap-x-16 gap-y-14 pt-11 pb-20">
@@ -23,19 +22,22 @@
         </div>
         <p v-if="$slots.note" class="mt-4 text-sm text-secondary-400" data-testid="product-note"><slot name="note" /></p>
       </div>
-      <slot name="visual" />
+      <figure class="m-0 flex min-w-0 flex-col items-center gap-3 min-[900px]:items-end">
+        <slot name="visual" />
+        <figcaption class="w-full max-w-[540px] text-center"><MockCaption /></figcaption>
+      </figure>
     </div>
   </header>
 </template>
 
 <script setup>
 import { computed } from 'vue'
-import Navigation from '@/components/Navigation.vue'
+import MockCaption from '@/components/MockCaption.vue'
 import ProductSwitcher from '@/components/ProductSwitcher.vue'
 import ProductTile from '@/components/ProductTile.vue'
 import { productByKey } from '@/data/products'
 
-// The dark hero shared by the three product pages: nav, product switcher, then copy on the left and the product visual on the right.
+// The dark hero shared by the three product pages: product switcher, then copy on the left and the product visual on the right.
 const props = defineProps({
   productKey: { type: String, required: true },
   eyebrow: { type: String, required: true },

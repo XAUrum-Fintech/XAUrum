@@ -1,5 +1,5 @@
 <template>
-  <nav class="relative" aria-label="Main">
+  <nav class="sticky top-0 z-40 bg-secondary-900 text-white min-[900px]:static" aria-label="Main">
     <div class="container-x flex items-center gap-3 py-3 min-[900px]:gap-[44px]">
       <RouterLink to="/" data-testid="nav-brand">
         <BrandLogo on-dark />

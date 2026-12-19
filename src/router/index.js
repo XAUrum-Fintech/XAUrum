@@ -12,7 +12,6 @@ const pageComponents = {
   support: () => import('@/pages/SupportPage.vue'),
 }
 
-const productFooterNote = 'Rates shown are illustrative.'
 const productPages = ['orob', 'orob-desk', 'orob-sync']
 
 // Titles and descriptions live in src/seo/pages.js, which the build also reads to write each page's HTML head.
@@ -25,7 +24,7 @@ export const routes = [
       title: page.title,
       description: page.description,
       indexable: true,
-      ...(productPages.includes(page.name) ? { footerNote: productFooterNote } : {}),
+      product: productPages.includes(page.name),
     },
   })),
   {
@@ -40,6 +39,13 @@ function prefersReducedMotion() {
   return typeof window !== 'undefined' && typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
 }
 
+// On phones the navigation is pinned to the top (see Navigation.vue), so a section must stop below it.
+export const pinnedNavHeight = 72
+
+function pinnedNavOffset() {
+  return typeof window !== 'undefined' && typeof window.matchMedia === 'function' && window.matchMedia('(max-width: 899px)').matches ? pinnedNavHeight : 0
+}
+
 // Section links ("/#contact") scroll to their section; on a first load or a page change the section
 // only exists once the lazily loaded page has rendered, so wait a moment before scrolling.
 export function scrollBehavior(to, from, savedPosition) {
@@ -50,7 +56,8 @@ export function scrollBehavior(to, from, savedPosition) {
     return { top: 0 }
   }
   const samePage = from.matched.length > 0 && to.path === from.path
-  const target = { el: to.hash, behavior: samePage && !prefersReducedMotion() ? 'smooth' : 'auto' }
+  const offset = pinnedNavOffset()
+  const target = { el: to.hash, ...(offset ? { top: offset } : {}), behavior: samePage && !prefersReducedMotion() ? 'smooth' : 'auto' }
   if (samePage) {
     return target
   }

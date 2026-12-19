@@ -1,7 +1,6 @@
 <template>
   <header class="relative overflow-hidden bg-secondary-900 text-white">
     <div class="pointer-events-none absolute top-[300px] left-1/2 size-[640px] -translate-x-1/2 rounded-full bg-primary-600 opacity-[0.14] blur-[140px]" aria-hidden="true" />
-    <Navigation />
 
     <div class="relative px-[var(--page-gutter)] pt-5 text-center">
       <h1 class="mx-auto max-w-[56rem] text-[clamp(36px,4.6vw,54px)] leading-[1.03] font-extrabold tracking-[-0.035em] text-balance text-white" data-testid="home-headline">
@@ -14,12 +13,13 @@
         <SectionLink to="/#contact" class="btn-light" @click="trackEvent('book_demo_click', { link_location: 'home_hero' })">Book a demo</SectionLink>
         <SectionLink to="/#products" class="btn-ghost">Explore the products</SectionLink>
       </div>
+      <MockCaption class="mt-8" />
       <HeroMock />
     </div>
   </header>
 
   <main>
-    <section id="products" class="container-x scroll-mt-0 py-[104px]" aria-labelledby="products-heading">
+    <section id="products" class="container-x py-[104px] min-[900px]:scroll-mt-0" aria-labelledby="products-heading">
       <div class="flex flex-col gap-2.5">
         <h2 id="products-heading" class="text-[clamp(30px,3.4vw,40px)] leading-[1.1] font-bold tracking-[-0.025em] text-[var(--fg-1)]">The orob family</h2>
         <p class="text-lg leading-normal text-[var(--fg-3)]">Purpose-built for how India's gold and silver trade works.</p>
@@ -121,7 +121,7 @@ import AppStoreBadges from '@/components/AppStoreBadges.vue'
 import ContactSection from '@/components/ContactSection.vue'
 import HeroMock from '@/components/HeroMock.vue'
 import LucideIcon from '@/components/LucideIcon.vue'
-import Navigation from '@/components/Navigation.vue'
+import MockCaption from '@/components/MockCaption.vue'
 import ProductTile from '@/components/ProductTile.vue'
 import SectionLink from '@/components/SectionLink.vue'
 import { products } from '@/data/products'

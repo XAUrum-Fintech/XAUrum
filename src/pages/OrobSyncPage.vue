@@ -9,7 +9,7 @@
     <template #note>Pricing on request.</template>
     <template #visual>
       <div
-        class="relative h-[440px] w-full max-w-[540px] justify-self-end"
+        class="relative h-[440px] w-full max-w-[540px]"
         role="img"
         aria-label="Illustration of orob Sync: a Tally Prime day book on the office PC, synced two minutes ago to a cloud view showing receivables, cash and bank balances, and an AI flag on a bill whose GST doesn't match the ledger. Values are illustrative."
         data-testid="orob-sync-illustration"
@@ -19,9 +19,9 @@
             <LucideIcon name="monitor" :size="13" :stroke-width="2" />Tally Prime · Your Bullion House<span class="ml-auto font-medium text-secondary-300">Office PC</span>
           </div>
           <div class="px-3 py-2.5">
-            <div class="text-[10px] font-bold tracking-[0.14em] text-[var(--fg-4)]">DAY BOOK</div>
+            <div class="text-[10px] font-bold tracking-[0.14em] text-[var(--fg-3)]">DAY BOOK</div>
             <div v-for="entry in dayBook" :key="entry.party" class="grid grid-cols-[44px_58px_minmax(0,1fr)_auto] items-center gap-2 border-t border-[var(--border-1)] py-[7px] text-[11px]">
-              <span class="font-num text-[var(--fg-4)]">{{ entry.date }}</span>
+              <span class="font-num text-[var(--fg-3)]">{{ entry.date }}</span>
               <span class="font-semibold text-[var(--fg-2)]">{{ entry.type }}</span>
               <span class="truncate text-[var(--fg-2)]">{{ entry.party }}</span>
               <span class="font-num font-semibold">{{ entry.amount }}</span>
@@ -45,7 +45,7 @@
             </div>
             <div class="mt-3 grid grid-cols-2 gap-2.5">
               <div v-for="tile in balances" :key="tile.label" class="rounded-[10px] border border-white/8 bg-white/5 px-3 py-2.5">
-                <div class="text-[10px] font-bold tracking-[0.12em] text-secondary-500">{{ tile.label }}</div>
+                <div class="text-[10px] font-bold tracking-[0.12em] text-secondary-400">{{ tile.label }}</div>
                 <div class="font-num mt-1 text-base font-bold">{{ tile.value }}</div>
               </div>
             </div>

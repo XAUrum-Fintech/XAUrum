@@ -8,14 +8,14 @@
     <template #note>Pricing on request.</template>
     <template #visual>
       <div
-        class="flex w-full max-w-[520px] flex-col gap-4 justify-self-end"
+        class="flex w-full max-w-[520px] flex-col gap-4"
         role="img"
         aria-label="Illustration of an orob Desk price formula for Gold 999, 10 g: MCX Gold benchmark ₹1,13,480 plus ₹420 premium plus ₹150 retail markup gives a sell rate of ₹1,14,050, and a new buy order arriving. Values are illustrative."
         data-testid="orob-desk-illustration"
       >
         <div class="rounded-2xl border border-white/12 bg-mock p-6 shadow-[0_40px_80px_-20px_rgba(0,0,0,.6)]">
           <div class="flex items-center gap-2.5">
-            <span class="text-[11px] font-bold tracking-[0.14em] text-secondary-500">PRICE FORMULA</span>
+            <span class="text-[11px] font-bold tracking-[0.14em] text-secondary-400">PRICE FORMULA</span>
             <LiveLabel class="ml-auto" />
           </div>
           <div class="mt-1.5 text-lg font-bold">Gold 999 · 10 g</div>

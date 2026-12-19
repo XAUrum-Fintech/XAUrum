@@ -40,10 +40,11 @@ describe.each(pages)('$name page', ({ name, component, path, headline, others })
     }
   })
 
-  it('labels its illustrative product visual for screen readers', async () => {
+  it('labels its illustrative product visual for screen readers and captions it on screen', async () => {
     const { wrapper } = await mountWithRouter(component, { path })
     const visual = wrapper.find('header [role="img"]')
     expect(visual.attributes('aria-label')).toMatch(/illustrative/i)
+    expect(wrapper.find('header figcaption').text()).toBe('Sample screen. Prices are illustrative.')
   })
 })
 
