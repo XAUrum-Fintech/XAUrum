@@ -29,15 +29,22 @@ export const consent = reactive({
   bannerOpen: Boolean(measurementId) && !initialChoice,
 })
 
-let loaded = false
+let scriptAdded = false
+let active = false
 
 function gtag() {
   window.dataLayer.push(arguments)
 }
 
 function loadAnalytics() {
-  if (loaded || !measurementId) return
-  loaded = true
+  if (active || !measurementId) return
+  active = true
+  if (scriptAdded) {
+    window[`ga-disable-${measurementId}`] = false
+    gtag('consent', 'update', { analytics_storage: 'granted' })
+    return
+  }
+  scriptAdded = true
   window.dataLayer = window.dataLayer || []
   window.gtag = gtag
   window[`ga-disable-${measurementId}`] = false
@@ -77,10 +84,10 @@ export function declineAnalytics() {
   storeChoice('denied')
   consent.choice = 'denied'
   consent.bannerOpen = false
-  if (loaded) {
+  if (active) {
     window[`ga-disable-${measurementId}`] = true
     gtag('consent', 'update', { analytics_storage: 'denied' })
-    loaded = false
+    active = false
   }
   clearAnalyticsCookies()
 }
@@ -91,5 +98,5 @@ export function openConsentChoice() {
 
 // Sends one event, only once the visitor has accepted analytics.
 export function trackEvent(name, params = {}) {
-  if (loaded) gtag('event', name, params)
+  if (active) gtag('event', name, params)
 }

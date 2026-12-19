@@ -79,6 +79,24 @@ describe('Google Analytics consent', () => {
     expect(analytics.consent.bannerOpen).toBe(true)
   })
 
+  it('turns analytics back on without loading it twice when the visitor accepts, declines, then accepts again', async () => {
+    const analytics = await loadAnalytics('G-TEST123')
+    analytics.acceptAnalytics()
+    analytics.declineAnalytics()
+    expect(window['ga-disable-G-TEST123']).toBe(true)
+    analytics.trackEvent('book_demo_click', { link_location: 'nav' })
+
+    analytics.acceptAnalytics()
+    expect(document.head.querySelectorAll('script[src^="https://www.googletagmanager.com/gtag/js"]')).toHaveLength(1)
+    expect(window['ga-disable-G-TEST123']).toBe(false)
+    analytics.trackEvent('form_sent')
+
+    const calls = window.dataLayer.map((args) => [...args])
+    expect(calls.filter(([command]) => command === 'config')).toHaveLength(1)
+    expect(calls.filter(([command]) => command === 'consent').at(-1)).toEqual(['consent', 'update', { analytics_storage: 'granted' }])
+    expect(calls.filter(([command]) => command === 'event')).toEqual([['event', 'form_sent', {}]])
+  })
+
   it('shows the banner with working buttons', async () => {
     const analytics = await loadAnalytics('G-TEST123')
     const { default: ConsentBanner } = await import('@/components/ConsentBanner.vue')

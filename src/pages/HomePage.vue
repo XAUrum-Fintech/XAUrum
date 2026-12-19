@@ -185,7 +185,7 @@ const pillars = [
 
 const securityItems = [
   { icon: 'database', title: 'Isolated tenant data', body: "Row-level security keeps each bullion's data separate at the database." },
-  { icon: 'lock', title: 'Encrypted in transit', body: 'Rates, orders and books move over encrypted connections end to end.' },
-  { icon: 'activity', title: 'Hosted and monitored', body: 'Cloud-native and watched around the clock. Updates ship without disrupting your trading day.' },
+  { icon: 'lock', title: 'Encrypted in transit', body: 'Rates, orders and books move over encrypted connections.' },
+  { icon: 'activity', title: 'Hosted and monitored', body: 'Cloud-native and continuously monitored. Updates ship without disrupting your trading day.' },
 ]
 </script>
