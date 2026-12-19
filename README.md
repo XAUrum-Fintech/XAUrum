@@ -47,7 +47,7 @@ Copy `.env.example` to `.env` and set:
 - `VITE_ENQUIRY_ENDPOINT` - the CRM Lead Capture address that receives the form (see below)
 - `VITE_SHOW_CONSUMER_APP` - set to `false` to hide the orob consumer app
 
-The GitHub Pages workflow reads the build variables from repository variables of the same names (`Settings -> Secrets and variables -> Actions -> Variables`).
+Both deploy workflows (Cloudflare Pages and GitHub Pages) read the build variables from repository variables of the same names (`Settings -> Secrets and variables -> Actions -> Variables`).
 
 ## Contact us form
 
@@ -83,21 +83,21 @@ Workflow: `.github/workflows/ci.yml`
 
 ### Cloudflare Pages (target host)
 
-The repository is ready to move to Cloudflare Pages, which serves every page with a 200, unknown addresses with a real 404, and the long caching and security headers in `public/_headers`. Project settings:
+The site is deployed to the Cloudflare Pages project `xaurum-web` in the orob Cloudflare account, at https://xaurum-web.pages.dev. Cloudflare Pages serves every page with a 200, unknown addresses with a real 404, and the long caching and security headers in `public/_headers`.
 
-- Framework preset: None (or Vue). Build command: `npm run build`. Build output directory: `dist`. Root directory: the repository root.
-- Environment variables (Production and Preview): `NODE_VERSION=22`, plus `VITE_CONTACT_EMAIL`, `VITE_ENQUIRY_ENDPOINT`, `VITE_GA_MEASUREMENT_ID`, `VITE_SITE_URL` and `VITE_SHOW_CONSUMER_APP` as needed.
-- Leave `VITE_BASE_PATH` unset (the site is served from `/`).
+Workflow: `.github/workflows/deploy-cloudflare-pages.yml`. On every push to `main` (or a manual run) it runs `npm ci`, `npm run test` and `npm run build` with the build variables above, then uploads `dist` with `wrangler pages deploy` (direct upload; Cloudflare does not build from the repository). `VITE_BASE_PATH` stays unset because the site is served from `/`.
+
+It needs the repository secret `CLOUDFLARE_API_TOKEN`: a Cloudflare API token limited to the orob account with the single permission Account, Cloudflare Pages, Edit. Without the secret the workflow deploys nothing and leaves a warning. To deploy by hand instead, run `npx wrangler pages deploy dist --project-name xaurum-web --branch main` after a build, signed in to the orob account.
 
 How addresses resolve there: `/orob-desk` is served from `orob-desk.html` with a 200; `/orob-desk.html` and `/orob/` redirect to the address without the suffix; anything unknown gets `404.html` with a 404 status; the static legal pages under `/orob/` are served as they are. `npx wrangler pages dev dist` reproduces this locally.
 
-Cutting `xaurum.in` over is a DNS change and needs separate approval at the time. Until then GitHub Pages keeps serving the site. The steps:
+DNS: the `xaurum.in` zone is in the same Cloudflare account. It holds the mail records copied unchanged from Porkbun as DNS only (the three Lark MX records `mx1`, `mx2`, `mx3.larksuite.com` at priority 1, 5 and 10, the SPF TXT, the `_dmarc` TXT, the Lark verification TXT and both `google-site-verification` TXT records), the apex and `www` as proxied CNAMEs to `xaurum-web.pages.dev`, the Pages custom domains `xaurum.in` and `www.xaurum.in`, and a redirect rule from `www.xaurum.in` to `https://xaurum.in` (301). Porkbun has no DKIM record for the domain today, so none was copied.
 
-1. Create the Pages project with the settings above and check its `*.pages.dev` address: every page answers 200, an unknown address answers 404, the form reaches the CRM.
-2. Cloudflare Pages can serve an apex domain only when the domain's DNS is on Cloudflare, and `xaurum.in` DNS is at Porkbun today. Add `xaurum.in` as a zone in Cloudflare, then compare it with a full export of the Porkbun zone before touching nameservers. Mail runs on Lark, so these must be present and unchanged, as DNS only (grey cloud): the three MX records (`mx1.larksuite.com` priority 1, `mx2.larksuite.com` 5, `mx3.larksuite.com` 10), the SPF TXT `v=spf1 +include:spf.onlarksuite.com -all`, the Lark DKIM record (its name is only in the Porkbun export or the Lark admin console), the `_dmarc` TXT, the Lark `verification-code-site-App_lark` TXT, and both `google-site-verification` TXT records.
-3. In the Pages project add the custom domains `xaurum.in` and `www.xaurum.in`, replacing the GitHub Pages A records and the `www` CNAME, and add a redirect rule from `www.xaurum.in` to `https://xaurum.in` (301), as today.
-4. Change the nameservers at Porkbun to the pair Cloudflare gives. Once the zone is active, check `dig MX xaurum.in` and send and receive a test email, then check the site.
-5. Only then remove the custom domain from the GitHub Pages settings and turn off the `Deploy to GitHub Pages` workflow.
+Cutting `xaurum.in` over needs separate approval at the time. Until then Porkbun answers for the domain and GitHub Pages keeps serving the site. The steps:
+
+1. Change the nameservers at Porkbun to `decker.ns.cloudflare.com` and `lara.ns.cloudflare.com`. Cloudflare deletes a zone that stays pending (nameservers not switched) for about four weeks, so if the switch waits longer, check that the zone still exists first.
+2. Once the zone is active, check `dig MX xaurum.in` and send and receive a test email, then check that `https://xaurum.in` and `https://www.xaurum.in` serve the site from Cloudflare.
+3. Only then remove the custom domain from the GitHub Pages settings and turn off the `Deploy to GitHub Pages` workflow.
 
 ### Vercel
 
