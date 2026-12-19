@@ -19,6 +19,8 @@ The public site presents all three; orob links to its App Store and Google Play 
 - `/company` Company
 - `/support` Support
 
+Each page is built as its own HTML file (`orob-desk.html` and so on) carrying that page's title, description, canonical address, share image (`public/og-image.png`, source in `build/og-image.html`) and structured data, so every address answers 200 and unknown addresses get `404.html` with a real 404 status. The build also writes `sitemap.xml` and `robots.txt`. Titles and descriptions live in `src/seo/pages.js`; `build/sitePages.js` writes the files.
+
 The `/orob/{privacy,terms,delete-account,support}/` paths are static, JavaScript-free pages copied directly from `public/` into the build output. `/orob/privacy/` and `/orob/terms/` redirect to the canonical pages on orob.app; `/orob/delete-account/` and `/orob/support/` are served locally.
 
 ## Local Setup
@@ -39,13 +41,13 @@ npm run build
 
 Copy `.env.example` to `.env` and set:
 
-- `VITE_SITE_URL` - public website URL
+- `VITE_SITE_URL` - public website URL used in canonical addresses, the sitemap and share previews (default `https://xaurum.in`)
 - `VITE_ANALYTICS_ID` - analytics provider ID
 - `VITE_CONTACT_EMAIL` - the inbox that receives Contact us enquiries (default `contact@xaurum.in`)
 - `VITE_ENQUIRY_ENDPOINT` - the CRM Lead Capture address that receives the form (see below)
 - `VITE_SHOW_CONSUMER_APP` - set to `false` to hide the orob consumer app
 
-The GitHub Pages workflow reads the last three from repository variables of the same names (`Settings -> Secrets and variables -> Actions -> Variables`).
+The GitHub Pages workflow reads the build variables from repository variables of the same names (`Settings -> Secrets and variables -> Actions -> Variables`).
 
 ## Contact us form
 
@@ -66,6 +68,24 @@ Workflow: `.github/workflows/ci.yml`
 - `npm run build`
 
 ## Deploy / Publish
+
+### Cloudflare Pages (target host)
+
+The repository is ready to move to Cloudflare Pages, which serves every page with a 200, unknown addresses with a real 404, and the long caching and security headers in `public/_headers`. Project settings:
+
+- Framework preset: None (or Vue). Build command: `npm run build`. Build output directory: `dist`. Root directory: the repository root.
+- Environment variables (Production and Preview): `NODE_VERSION=22`, plus `VITE_CONTACT_EMAIL`, `VITE_ENQUIRY_ENDPOINT`, `VITE_GA_MEASUREMENT_ID`, `VITE_SITE_URL` and `VITE_SHOW_CONSUMER_APP` as needed.
+- Leave `VITE_BASE_PATH` unset (the site is served from `/`).
+
+How addresses resolve there: `/orob-desk` is served from `orob-desk.html` with a 200; `/orob-desk.html` and `/orob/` redirect to the address without the suffix; anything unknown gets `404.html` with a 404 status; the static legal pages under `/orob/` are served as they are. `npx wrangler pages dev dist` reproduces this locally.
+
+Cutting `xaurum.in` over is a DNS change and needs separate approval at the time. Until then GitHub Pages keeps serving the site. The steps:
+
+1. Create the Pages project with the settings above and check its `*.pages.dev` address: every page answers 200, an unknown address answers 404, the form reaches the CRM.
+2. Cloudflare Pages can serve an apex domain only when the domain's DNS is on Cloudflare, and `xaurum.in` DNS is at Porkbun today. Add `xaurum.in` as a zone in Cloudflare, then compare it with a full export of the Porkbun zone before touching nameservers. Mail runs on Lark, so these must be present and unchanged, as DNS only (grey cloud): the three MX records (`mx1.larksuite.com` priority 1, `mx2.larksuite.com` 5, `mx3.larksuite.com` 10), the SPF TXT `v=spf1 +include:spf.onlarksuite.com -all`, the Lark DKIM record (its name is only in the Porkbun export or the Lark admin console), the `_dmarc` TXT, the Lark `verification-code-site-App_lark` TXT, and both `google-site-verification` TXT records.
+3. In the Pages project add the custom domains `xaurum.in` and `www.xaurum.in`, replacing the GitHub Pages A records and the `www` CNAME, and add a redirect rule from `www.xaurum.in` to `https://xaurum.in` (301), as today.
+4. Change the nameservers at Porkbun to the pair Cloudflare gives. Once the zone is active, check `dig MX xaurum.in` and send and receive a test email, then check the site.
+5. Only then remove the custom domain from the GitHub Pages settings and turn off the `Deploy to GitHub Pages` workflow.
 
 ### Vercel
 
@@ -104,7 +124,7 @@ Then, in GitHub `Settings -> Pages`, set `Custom domain` to the same value used 
 Notes:
 - Remove conflicting `A`, `AAAA`, or `CNAME` records for the same host.
 - DNS propagation can take from a few minutes up to 24-48 hours.
-- The workflow automatically adds `404.html` fallback for Vue Router history mode.
+- The build writes one HTML file per page and a `404.html` for unknown addresses. GitHub Pages serves `/orob-desk` from `orob-desk.html` with a 200, but `/orob` collides with the `public/orob/` folder of legal pages and still redirects to `/orob/`; Cloudflare Pages does not have that problem.
 - The workflow also sets Vite base path automatically:
   - no custom domain -> `/<repo-name>/`
   - custom domain set -> `/`
