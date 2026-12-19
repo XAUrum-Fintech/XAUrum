@@ -16,7 +16,7 @@ function fill(wrapper, values = {}) {
 describe('ContactSection', () => {
   beforeEach(() => {
     sendEnquiry.mockReset()
-    sendEnquiry.mockResolvedValue({ delivery: 'web3forms' })
+    sendEnquiry.mockResolvedValue({ delivery: 'crm' })
   })
 
   it('preselects orob Desk', () => {
@@ -26,7 +26,7 @@ describe('ContactSection', () => {
     wrapper.unmount()
   })
 
-  it('does not send until name, business and a valid work email are filled in', async () => {
+  it('does not send until name, business and a valid email are filled in', async () => {
     const wrapper = mount(ContactSection, { attachTo: document.body })
     fill(wrapper, { email: 'not-an-email' })
     await wrapper.find('form').trigger('submit')
@@ -36,6 +36,43 @@ describe('ContactSection', () => {
     wrapper.find('input[name="business"]').setValue('')
     await wrapper.find('form').trigger('submit')
     expect(sendEnquiry).not.toHaveBeenCalled()
+    wrapper.unmount()
+  })
+
+  it('needs an email or a mobile number, and accepts either one alone', async () => {
+    const wrapper = mount(ContactSection, { attachTo: document.body })
+    fill(wrapper, { email: '' })
+    await wrapper.find('form').trigger('submit')
+    expect(sendEnquiry).not.toHaveBeenCalled()
+    expect(wrapper.find('input[name="email"]').element.validationMessage).toBe('Enter an email or a mobile number.')
+
+    await wrapper.find('input[name="phone"]').setValue('98765 43210')
+    await wrapper.find('form').trigger('submit')
+    await flushPromises()
+    expect(sendEnquiry).toHaveBeenCalledWith(expect.objectContaining({ email: '', phone: '98765 43210' }))
+    wrapper.unmount()
+  })
+
+  it('does not mark the email field invalid before the visitor tries to send', async () => {
+    const wrapper = mount(ContactSection, { attachTo: document.body })
+    await flushPromises()
+    expect(wrapper.find('input[name="email"]').element.validationMessage).toBe('')
+    wrapper.unmount()
+  })
+
+  it('refuses a mobile number that is too short', async () => {
+    const wrapper = mount(ContactSection, { attachTo: document.body })
+    fill(wrapper, { phone: '98765' })
+    await wrapper.find('form').trigger('submit')
+    expect(sendEnquiry).not.toHaveBeenCalled()
+    expect(wrapper.find('input[name="phone"]').element.validationMessage).toBe('Enter a mobile number with at least 10 digits.')
+    wrapper.unmount()
+  })
+
+  it('tells the visitor how their details are used', () => {
+    const wrapper = mount(ContactSection, { attachTo: document.body })
+    expect(wrapper.find('[data-testid="contact-privacy"]').text()).toBe('We use these details only to reply to your enquiry.')
+    expect(wrapper.find('input[name="phone"]').attributes('type')).toBe('tel')
     wrapper.unmount()
   })
 
@@ -60,13 +97,14 @@ describe('ContactSection', () => {
       name: 'A Buyer',
       business: 'Example Bullion',
       email: 'buyer@example.com',
+      phone: '',
       city: 'Madurai',
       interests: ['orob Desk', 'Both'],
       message: 'Phone orders',
     })
     const thanks = wrapper.find('[data-testid="contact-success"]')
     expect(thanks.text()).toContain('Thank you.')
-    expect(thanks.text()).toContain('Our team will reply from contact@xaurum.in.')
+    expect(thanks.text()).toContain('Our team will be in touch soon.')
     expect(thanks.text()).not.toContain('Press Send')
 
     await thanks.find('button').trigger('click')
@@ -86,7 +124,7 @@ describe('ContactSection', () => {
     const thanks = wrapper.find('[data-testid="contact-success"]')
     expect(thanks.text()).toContain('Your email app should open with your message. Press Send to reach us at contact@xaurum.in.')
     expect(thanks.text()).not.toContain('Thank you.')
-    expect(thanks.text()).not.toContain('Our team will reply')
+    expect(thanks.text()).not.toContain('Our team will be in touch')
     wrapper.unmount()
   })
 

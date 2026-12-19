@@ -42,19 +42,20 @@ Copy `.env.example` to `.env` and set:
 - `VITE_SITE_URL` - public website URL
 - `VITE_ANALYTICS_ID` - analytics provider ID
 - `VITE_CONTACT_EMAIL` - the inbox that receives Contact us enquiries (default `contact@xaurum.in`)
-- `VITE_CONTACT_FORM_KEY` - the Web3Forms access key for that inbox (see below)
+- `VITE_ENQUIRY_ENDPOINT` - the CRM Lead Capture address that receives the form (see below)
 - `VITE_SHOW_CONSUMER_APP` - set to `false` to hide the orob consumer app
 
 The GitHub Pages workflow reads the last three from repository variables of the same names (`Settings -> Secrets and variables -> Actions -> Variables`).
 
 ## Contact us form
 
-The homepage form sends each enquiry as an email to `VITE_CONTACT_EMAIL`. Delivery uses [Web3Forms](https://web3forms.com), which works from a static site on any host, so it keeps working if the site moves from GitHub Pages:
+The homepage form asks for a name, business, an email or a mobile number (at least one of the two), city, products of interest and a note. It posts each enquiry straight to the orob CRM (EspoCRM) through its built-in Lead Capture, which creates a Lead; no extra server is involved.
 
-1. On web3forms.com, enter the receiving address (the same as `VITE_CONTACT_EMAIL`) to get an access key by email. The key is public by design: it can only send to that address.
-2. Add it as the repository variable `VITE_CONTACT_FORM_KEY` (or the same build variable on any other host) and redeploy.
+- `VITE_ENQUIRY_ENDPOINT` is the Lead Capture address, `https://crm.orobapp.com/api/v1/LeadCapture/<api key>`. The key is a public form key that can only create Leads, so it is safe in the browser bundle.
+- The form sends `lastName` (the whole name), `accountName`, `emailAddress`, `phoneNumber` (in +91 form), `addressCity` and a `description` holding the products of interest, the visitor's note, and the landing page, outside referrer and campaign tags of the visit. The Lead Capture record's field list must include all of these, with none marked required, and "Opt-in confirmation" must be off, because an enquiry may carry only a mobile number.
+- Until the endpoint is set, submitting the form opens the visitor's email app with the enquiry filled in, addressed to `VITE_CONTACT_EMAIL`.
 
-Until a key is set, submitting the form opens the visitor's email app with the enquiry filled in, addressed to `VITE_CONTACT_EMAIL`. A hidden honeypot field drops most bot submissions.
+A hidden honeypot field drops most bot submissions.
 
 ## CI
 

@@ -27,10 +27,13 @@
             :name="field.name"
             :type="field.type"
             :autocomplete="field.autocomplete"
+            :inputmode="field.inputmode"
             :required="field.required"
+            :aria-describedby="field.hint ? 'contact-reach-hint' : undefined"
             class="input"
           />
         </label>
+        <p id="contact-reach-hint" class="col-span-full -mt-1 text-[13px] text-[var(--fg-4)]">Give us an email or a mobile number, or both.</p>
 
         <fieldset class="col-span-full flex flex-col gap-2">
           <legend class="mb-2 text-[13px] font-semibold text-[var(--fg-2)]">Interested in</legend>
@@ -66,6 +69,8 @@
           :aria-busy="sending ? 'true' : 'false'"
         >Contact us</button>
 
+        <p class="col-span-full text-[13px] leading-normal text-[var(--fg-4)]" data-testid="contact-privacy">We use these details only to reply to your enquiry.</p>
+
         <p v-if="failed" class="col-span-full text-sm text-[#b91c1c]" role="alert" data-testid="contact-error">
           Your enquiry didn't go through. Please try again or email <a :href="`mailto:${contactEmail}`" class="font-semibold underline">{{ contactEmail }}</a>.
         </p>
@@ -74,7 +79,7 @@
       <div v-else class="rounded-2xl bg-white p-10 text-[var(--fg-1)] shadow-2xl" data-testid="contact-success">
         <h3 ref="thanksHeading" tabindex="-1" class="text-2xl font-bold tracking-[-0.02em] focus:outline-none">{{ delivery === 'mailto' ? 'One more step.' : 'Thank you.' }}</h3>
         <p v-if="delivery === 'mailto'" class="mt-2.5 text-base leading-[1.6] text-[var(--fg-3)]">Your email app should open with your message. Press Send to reach us at {{ contactEmail }}.</p>
-        <p v-else class="mt-2.5 text-base leading-[1.6] text-[var(--fg-3)]">Our team will reply from {{ contactEmail }}.</p>
+        <p v-else class="mt-2.5 text-base leading-[1.6] text-[var(--fg-3)]">Our team will be in touch soon.</p>
         <button type="button" class="mt-5 inline-block text-sm font-bold text-primary-700 hover:text-primary-800" @click="reset">Send another enquiry</button>
       </div>
     </div>
@@ -84,17 +89,18 @@
 <script setup>
 import { nextTick, reactive, ref, useTemplateRef, watch } from 'vue'
 import { contactEmail, supportEmail } from '@/data/contactSettings'
-import { interestOptions, sendEnquiry } from '@/lib/enquiry'
+import { interestOptions, normalisePhone, sendEnquiry } from '@/lib/enquiry'
 
 const textFields = [
   { name: 'name', label: 'Your name', type: 'text', autocomplete: 'name', required: true },
   { name: 'business', label: 'Business name', type: 'text', autocomplete: 'organization', required: true },
-  { name: 'email', label: 'Work email', type: 'email', autocomplete: 'email', required: true },
-  { name: 'city', label: 'City', type: 'text', autocomplete: 'address-level2', required: false },
+  { name: 'email', label: 'Email', type: 'email', autocomplete: 'email', hint: true },
+  { name: 'phone', label: 'Mobile number', type: 'tel', autocomplete: 'tel', inputmode: 'tel', hint: true },
+  { name: 'city', label: 'City', type: 'text', autocomplete: 'address-level2' },
 ]
 
 function emptyForm() {
-  return { name: '', business: '', email: '', city: '', interests: ['orob Desk'], message: '', website: '' }
+  return { name: '', business: '', email: '', phone: '', city: '', interests: ['orob Desk'], message: '', website: '' }
 }
 
 const form = reactive(emptyForm())
@@ -117,6 +123,21 @@ watch(
   { immediate: true, flush: 'post' },
 )
 
+// We need a way to reply: an email, a mobile number, or both. The browser reports these like any other invalid field,
+// from the first attempt to send on, so an untouched form is not announced as invalid.
+const attempted = ref(false)
+
+function checkReachFields() {
+  const elements = formEl.value?.elements
+  const email = elements?.namedItem('email')
+  const phone = elements?.namedItem('phone')
+  const check = attempted.value
+  email?.setCustomValidity(!check || email.value.trim() || phone?.value.trim() ? '' : 'Enter an email or a mobile number.')
+  phone?.setCustomValidity(!check || !phone.value.trim() || normalisePhone(phone.value) ? '' : 'Enter a mobile number with at least 10 digits.')
+}
+
+watch([() => form.email, () => form.phone, formEl], checkReachFields, { immediate: true, flush: 'post' })
+
 async function showThanks(via) {
   delivery.value = via
   sent.value = true
@@ -125,6 +146,8 @@ async function showThanks(via) {
 }
 
 async function submit() {
+  attempted.value = true
+  checkReachFields()
   if (sending.value || !formEl.value?.reportValidity()) return
   failed.value = false
 
@@ -139,6 +162,7 @@ async function submit() {
       name: form.name,
       business: form.business,
       email: form.email,
+      phone: form.phone,
       city: form.city,
       interests: [...form.interests],
       message: form.message,
@@ -153,6 +177,7 @@ async function submit() {
 
 async function reset() {
   Object.assign(form, emptyForm())
+  attempted.value = false
   failed.value = false
   sent.value = false
   await nextTick()
