@@ -91,6 +91,8 @@ const features = [
   { icon: 'users', title: 'Customers and limits', body: 'Onboard customers, group them and set trading limits that are checked on every order.' },
   { icon: 'file-text', title: 'Invoicing and ledger', body: 'Every confirmed order flows into invoices and customer ledgers, with no re-entry.' },
   { icon: 'activity', title: 'Risk and MTM monitor', body: 'See your open position and mark-to-market across metals in real time.' },
+  { icon: 'shield-check', title: 'Hedge at your counterparty', body: 'Connect your own account at your hedging counterparty once, watch its live prices and place, modify or cancel hedge orders from your desk.' },
+  { icon: 'smartphone', title: 'The orob Desk app', body: 'Run your desk from your phone: live rates, products and margins, customer orders, deliveries and payments, and today’s position.' },
 ]
 
 const aiSteps = [

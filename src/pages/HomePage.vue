@@ -32,7 +32,7 @@
           data-testid="product-card"
         >
           <div class="flex flex-wrap items-start justify-between gap-3">
-            <ProductTile :badge="card.badge" />
+            <ProductTile :mark="card.mark" :badge="card.badge" />
             <AppStoreBadges v-if="card.key === 'orob'" compact location="home_card" />
           </div>
           <p class="mt-6 text-xs font-bold tracking-[0.14em] text-[var(--fg-4)]">{{ card.eyebrow }}</p>
@@ -129,9 +129,9 @@ import { trackEvent } from '@/lib/analytics'
 
 const cardCopy = {
   orob: {
-    eyebrow: 'FOR JEWELLERS & BULLIONS',
-    description: 'Compare live gold and silver rates across bullions in one app.',
-    features: ['Live rates across bullions', 'For jewellers and bullions'],
+    eyebrow: 'FOR JEWELLERS & TRADERS',
+    description: 'Compare live gold and silver rates across bullions in one free app.',
+    features: ['Live rates across bullions', 'Market rates, news and a daily brief'],
     aiFeature: 'Market-mover updates',
   },
   desk: {
