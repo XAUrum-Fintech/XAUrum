@@ -9,7 +9,7 @@
           :to="product.path"
           class="flex items-center gap-[18px] rounded-2xl border border-[var(--border-1)] bg-white px-6 py-[22px] text-[var(--fg-1)] transition-all duration-300 hover:border-secondary-300 hover:shadow-lg"
         >
-          <ProductTile :size="44" :radius="11" :mark-size="markSize" :badge="product.badge" :badge-size="26" :badge-icon-size="12" :badge-offset="badgeOffset" />
+          <ProductTile :mark="product.mark" :size="44" :radius="11" :mark-size="markSize" :badge="product.badge" :badge-size="26" :badge-icon-size="12" :badge-offset="badgeOffset" />
           <span class="min-w-0 flex-1">
             <span class="block text-[17px] font-bold">{{ product.name }}</span>
             <span class="mt-0.5 block text-sm text-[var(--fg-3)]">{{ product.tagline }}</span>

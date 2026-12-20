@@ -1,7 +1,7 @@
 <template>
-  <ProductHero product-key="orob" eyebrow="FOR JEWELLERS & BULLIONS">
+  <ProductHero product-key="orob" eyebrow="FOR JEWELLERS & TRADERS">
     <template #title>Know the best <span class="text-primary-400">rate first.</span></template>
-    <template #sub>One app to compare live gold and silver rates across bullions, with short market-mover updates that explain why prices moved.</template>
+    <template #sub>A free app to compare live gold and silver rates across bullions, ranked from the lowest, with market rates, news and short market-mover updates that explain why prices moved.</template>
     <template #ctas>
       <AppStoreBadges location="orob_hero" />
       <SectionLink to="#features" class="btn-ghost">What it does</SectionLink>
@@ -64,7 +64,7 @@
       <div class="container-x flex flex-wrap items-center justify-between gap-8 py-16">
         <div>
           <h2 id="orob-download-heading" class="text-[clamp(28px,3vw,36px)] leading-[1.15] font-bold tracking-[-0.025em] text-white">Get the orob app</h2>
-          <p class="mt-3 text-base text-secondary-300">Compare live gold and silver rates across bullions.</p>
+          <p class="mt-3 text-base text-secondary-300">Free on Android and iPhone. Compare live gold and silver rates across bullions.</p>
         </div>
         <AppStoreBadges location="orob_download" />
       </div>
@@ -93,5 +93,8 @@ const features = [
   { icon: 'radio', title: 'Live rates across bullions', body: 'Gold and silver rates from bullions near you, updating as they change.' },
   { icon: 'star', title: 'The best rate, highlighted', body: 'The lowest quote for the product you’re watching is always on top.' },
   { icon: 'trending-up', title: 'Market-mover updates', body: 'Short, timely notes on what is moving gold and silver, so you know why before you buy.', ai: true },
+  { icon: 'newspaper', title: 'Market rates and news', body: 'Gold and silver rates in India and globally, USD/INR, curated bullion news with a daily brief, and upcoming economic events.' },
+  { icon: 'bell', title: 'Alerts and calculators', body: 'Alerts on your phone and built-in calculators, alongside the live rates.' },
+  { icon: 'smartphone', title: 'Free on Android and iPhone', body: 'Sign in with your mobile number. Your cities and bullions stay with your orob account.' },
 ]
 </script>

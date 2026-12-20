@@ -6,7 +6,7 @@
     <div class="container-x relative grid grid-cols-[repeat(auto-fit,minmax(min(100%,420px),1fr))] items-center gap-x-16 gap-y-14 pt-11 pb-20">
       <div>
         <div class="flex items-center gap-4">
-          <ProductTile :size="56" :radius="14" :mark-size="markSize" :badge="product.badge" :badge-size="30" badge-on-dark />
+          <ProductTile :mark="product.mark" :size="56" :radius="14" :mark-size="markSize" :badge="product.badge" :badge-size="30" badge-on-dark />
           <div>
             <p class="eyebrow text-secondary-400"><span class="tracking-[0.02em]">{{ product.name }}</span> · {{ eyebrow }}</p>
           </div>

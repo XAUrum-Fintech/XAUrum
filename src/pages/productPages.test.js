@@ -70,3 +70,39 @@ it('leaves the pricing line off the free orob app', async () => {
   const { wrapper } = await mountWithRouter(OrobPage, { path: '/orob' })
   expect(wrapper.find('[data-testid="product-note"]').exists()).toBe(false)
 })
+
+describe('product tiles', () => {
+  it('shows orob Desk with its own sparkle mark on the Desk tile, and no corner badge', async () => {
+    const { wrapper } = await mountWithRouter(OrobDeskPage, { path: '/orob-desk' })
+    const tile = wrapper.find('header [data-mark]')
+    expect(tile.attributes('data-mark')).toBe('desk')
+    expect(tile.classes()).toContain('bg-orob-desk')
+    expect(tile.find('[data-testid="desk-sparkle"]').exists()).toBe(true)
+    expect(tile.find('.bg-orob-badge').exists()).toBe(false)
+  })
+
+  it('keeps the plain orob mark for orob, and the orob mark with a badge for orob Sync', async () => {
+    const { wrapper: orob } = await mountWithRouter(OrobPage, { path: '/orob' })
+    const orobTile = orob.find('header .container-x [data-mark]')
+    expect(orobTile.attributes('data-mark')).toBe('orob')
+    expect(orobTile.find('[data-testid="desk-sparkle"]').exists()).toBe(false)
+    const { wrapper: sync } = await mountWithRouter(OrobSyncPage, { path: '/orob-sync' })
+    const syncTile = sync.find('header .container-x [data-mark]')
+    expect(syncTile.attributes('data-mark')).toBe('orob')
+    expect(syncTile.find('.bg-orob-badge').exists()).toBe(true)
+  })
+})
+
+it('presents orob as a free app for jewellers and traders, with market rates and news', async () => {
+  const { wrapper } = await mountWithRouter(OrobPage, { path: '/orob' })
+  expect(wrapper.find('header').text()).toContain('FOR JEWELLERS & TRADERS')
+  expect(wrapper.text()).toContain('Market rates and news')
+  expect(wrapper.text()).toContain('Free on Android and iPhone')
+})
+
+it('lists hedging at a counterparty and the orob Desk app among Desk features', async () => {
+  const { wrapper } = await mountWithRouter(OrobDeskPage, { path: '/orob-desk' })
+  const features = wrapper.find('section[aria-labelledby="desk-features-heading"]').text()
+  expect(features).toContain('Hedge at your counterparty')
+  expect(features).toContain('The orob Desk app')
+})

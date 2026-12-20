@@ -1,6 +1,6 @@
 import { showConsumerApp } from '@/data/siteFlags'
 
-// The orob family, in display order. `badge` picks the corner glyph on the product tile (orob has none).
+// The orob family, in display order. `mark` picks orob Desk's own mark on its tile; `badge` adds a corner glyph to the orob tile (orob Sync only).
 const allProducts = [
   {
     key: 'orob',
@@ -14,7 +14,7 @@ const allProducts = [
     name: 'orob Desk',
     path: '/orob-desk',
     tagline: 'Your rates. Your brand. Your desk.',
-    badge: 'arrow-right-left',
+    mark: 'desk',
   },
   {
     key: 'sync',
